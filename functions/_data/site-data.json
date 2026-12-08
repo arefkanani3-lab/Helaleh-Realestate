@@ -1,0 +1,782 @@
+{
+ "properties": [
+  {
+   "id": "3",
+   "title": "Azure Beachfront Estate",
+   "slug": "azure-beachfront-estate",
+   "description": "Breathtaking beachfront estate spanning 18,000 sq ft on Palm Jumeirah.",
+   "details": "A commanding beachfront estate with direct sand access, sculpted landscaping, and resort-style amenities.",
+   "price": 68000000,
+   "currency": "AED",
+   "bedrooms": 7,
+   "bathrooms": 10,
+   "sqft": 18000,
+   "handoverDate": "Ready",
+   "type": "Villa",
+   "status": "Available",
+   "community": "Palm Jumeirah",
+   "communitySlug": "palm-jumeirah",
+   "address": "The Tip, Palm Jumeirah, Dubai",
+   "images": [
+    "/images/property-3.png",
+    "/images/property-3-bath.png"
+   ],
+   "amenities": [
+    "Private Beach",
+    "Yacht Pier",
+    "Lap Pool"
+   ],
+   "paymentPlan": "",
+   "featured": true,
+   "isLuxe": false
+  },
+  {
+   "id": "2",
+   "title": "Sky Penthouse at Address",
+   "slug": "sky-penthouse-address",
+   "description": "Full-floor penthouse on the 65th floor of Address Sky View.",
+   "details": "A full-floor penthouse with skyline views, private elevator access, and a grand entertaining terrace.",
+   "price": 32000000,
+   "currency": "AED",
+   "bedrooms": 4,
+   "bathrooms": 6,
+   "sqft": 9800,
+   "handoverDate": "Q2 2026",
+   "type": "Penthouse",
+   "status": "Off-Plan",
+   "community": "Downtown Dubai",
+   "communitySlug": "downtown-dubai",
+   "address": "Address Sky View, Downtown Dubai",
+   "images": [
+    "/images/property-2.png",
+    "/images/property-2-terrace.png"
+   ],
+   "amenities": [
+    "Rooftop Pool",
+    "Private Elevator",
+    "Concierge"
+   ],
+   "paymentPlan": "",
+   "featured": true,
+   "isLuxe": false
+  },
+  {
+   "id": "1",
+   "title": "The Royal Palm Villa",
+   "slug": "royal-palm-villa",
+   "description": "An extraordinary waterfront villa on Palm Jumeirah.",
+   "details": "A statement waterfront residence with timeless interiors, private beach access, and expansive entertaining spaces.",
+   "price": 45000000,
+   "currency": "AED",
+   "bedrooms": 6,
+   "bathrooms": 8,
+   "sqft": 14500,
+   "handoverDate": "Ready",
+   "type": "Villa",
+   "status": "Available",
+   "community": "Palm Jumeirah",
+   "communitySlug": "palm-jumeirah",
+   "address": "Frond N, Palm Jumeirah, Dubai",
+   "images": [
+    "/images/property-1.png",
+    "/images/property-1-interior.png"
+   ],
+   "amenities": [
+    "Private Beach",
+    "Infinity Pool",
+    "Home Cinema",
+    "Wine Cellar"
+   ],
+   "paymentPlan": "",
+   "featured": true,
+   "isLuxe": false
+  }
+ ],
+ "communities": [
+  {
+   "id": "1",
+   "name": "Palm Jumeirah",
+   "slug": "palm-jumeirah",
+   "description": "The world's most iconic man-made island, Palm Jumeirah represents the pinnacle of Dubai's luxury real estate.",
+   "heroImage": "/images/community-palm.png",
+   "highlights": [
+    "Private Beaches",
+    "World-Class Dining",
+    "5-Star Hotels",
+    "Marina & Yacht Clubs",
+    "Nakheel Mall"
+   ],
+   "avgPrice": 38000000,
+   "totalProperties": 24,
+   "roi": 7.2,
+   "nearbyAmenities": [
+    {
+     "name": "Dubai International Airport",
+     "type": "Airport",
+     "distance": "35 min"
+    },
+    {
+     "name": "Atlantis The Royal",
+     "type": "Hotel & Dining",
+     "distance": "5 min"
+    }
+   ],
+   "marketTrends": [
+    {
+     "year": "2020",
+     "avgPrice": 22000000,
+     "roi": 4.1
+    },
+    {
+     "year": "2021",
+     "avgPrice": 26000000,
+     "roi": 5.3
+    },
+    {
+     "year": "2022",
+     "avgPrice": 31000000,
+     "roi": 6.1
+    },
+    {
+     "year": "2023",
+     "avgPrice": 35000000,
+     "roi": 6.8
+    },
+    {
+     "year": "2024",
+     "avgPrice": 38000000,
+     "roi": 7.2
+    },
+    {
+     "year": "2025",
+     "avgPrice": 42000000,
+     "roi": 7.8
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "name": "Dubai Hills Estate",
+   "slug": "dubai-hills-estate",
+   "description": "A master-planned community by Emaar, Dubai Hills Estate is a verdant oasis in the heart of the city.",
+   "heroImage": "/images/community-hills.png",
+   "highlights": [
+    "Championship Golf Course",
+    "Dubai Hills Mall",
+    "Central Park",
+    "International Schools"
+   ],
+   "avgPrice": 15000000,
+   "totalProperties": 42,
+   "roi": 8,
+   "nearbyAmenities": [
+    {
+     "name": "Dubai International Airport",
+     "type": "Airport",
+     "distance": "25 min"
+    },
+    {
+     "name": "Dubai Hills Mall",
+     "type": "Shopping",
+     "distance": "5 min"
+    }
+   ],
+   "marketTrends": [
+    {
+     "year": "2020",
+     "avgPrice": 8000000,
+     "roi": 5.2
+    },
+    {
+     "year": "2021",
+     "avgPrice": 9500000,
+     "roi": 6
+    },
+    {
+     "year": "2022",
+     "avgPrice": 11000000,
+     "roi": 7.1
+    },
+    {
+     "year": "2023",
+     "avgPrice": 13000000,
+     "roi": 7.8
+    },
+    {
+     "year": "2024",
+     "avgPrice": 15000000,
+     "roi": 8.5
+    },
+    {
+     "year": "2025",
+     "avgPrice": 17000000,
+     "roi": 9.1
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "name": "Downtown Dubai",
+   "slug": "downtown-dubai",
+   "description": "The beating heart of Dubai, Downtown is home to Burj Khalifa and the iconic Dubai Fountain — unparalleled skyline dominance and branded residences at the city's epicentre.",
+   "heroImage": "https://images.unsplash.com/photo-1604999565976-8913ad2ddb7c?auto=format&fit=crop&q=80&w=1600",
+   "highlights": [
+    "Burj Khalifa Views",
+    "Dubai Mall",
+    "Opera District",
+    "Branded Residences",
+    "Dubai Fountain"
+   ],
+   "avgPrice": 22000000,
+   "totalProperties": 32,
+   "roi": 6.5,
+   "nearbyAmenities": [
+    {
+     "name": "Dubai International Airport",
+     "type": "Airport",
+     "distance": "20 min"
+    },
+    {
+     "name": "Dubai Mall",
+     "type": "Shopping",
+     "distance": "2 min"
+    },
+    {
+     "name": "Dubai Opera",
+     "type": "Entertainment",
+     "distance": "5 min"
+    }
+   ],
+   "marketTrends": [
+    {
+     "year": "2020",
+     "avgPrice": 12000000,
+     "roi": 4.2
+    },
+    {
+     "year": "2021",
+     "avgPrice": 14500000,
+     "roi": 4.9
+    },
+    {
+     "year": "2022",
+     "avgPrice": 17000000,
+     "roi": 5.6
+    },
+    {
+     "year": "2023",
+     "avgPrice": 19500000,
+     "roi": 6.1
+    },
+    {
+     "year": "2024",
+     "avgPrice": 22000000,
+     "roi": 6.5
+    },
+    {
+     "year": "2025",
+     "avgPrice": 25000000,
+     "roi": 7
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "name": "Emirates Hills",
+   "slug": "emirates-hills",
+   "description": "The Beverly Hills of the Middle East — sprawling golf-course estates with absolute privacy, designed for multi-generational wealth preservation among Dubai's most distinguished residents.",
+   "heroImage": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1600",
+   "highlights": [
+    "Golf Course Estates",
+    "Gated Community",
+    "Elite Neighbours",
+    "Custom Mansions",
+    "Legacy Wealth"
+   ],
+   "avgPrice": 45000000,
+   "totalProperties": 12,
+   "roi": 5.8,
+   "nearbyAmenities": [
+    {
+     "name": "Dubai International Airport",
+     "type": "Airport",
+     "distance": "30 min"
+    },
+    {
+     "name": "Emirates Golf Club",
+     "type": "Golf",
+     "distance": "3 min"
+    },
+    {
+     "name": "Dubai Marina Mall",
+     "type": "Shopping",
+     "distance": "15 min"
+    }
+   ],
+   "marketTrends": [
+    {
+     "year": "2020",
+     "avgPrice": 25000000,
+     "roi": 3.5
+    },
+    {
+     "year": "2021",
+     "avgPrice": 30000000,
+     "roi": 4
+    },
+    {
+     "year": "2022",
+     "avgPrice": 36000000,
+     "roi": 4.6
+    },
+    {
+     "year": "2023",
+     "avgPrice": 40000000,
+     "roi": 5.2
+    },
+    {
+     "year": "2024",
+     "avgPrice": 45000000,
+     "roi": 5.8
+    },
+    {
+     "year": "2025",
+     "avgPrice": 52000000,
+     "roi": 6.3
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "name": "Bluewaters Island",
+   "slug": "bluewaters-island",
+   "description": "A vibrant luxury island destination adjacent to JBR, home to Ain Dubai — the world's largest observation wheel — with direct beachfront access and the iconic Caesars Palace.",
+   "heroImage": "https://images.unsplash.com/photo-1551038247-3d935d1b8a5b?auto=format&fit=crop&q=80&w=1600",
+   "highlights": [
+    "Ain Dubai",
+    "Beachfront Access",
+    "Caesars Palace",
+    "Retail & Dining",
+    "JBR Proximity"
+   ],
+   "avgPrice": 12000000,
+   "totalProperties": 15,
+   "roi": 7,
+   "nearbyAmenities": [
+    {
+     "name": "Dubai International Airport",
+     "type": "Airport",
+     "distance": "30 min"
+    },
+    {
+     "name": "The Beach at JBR",
+     "type": "Beach",
+     "distance": "5 min"
+    },
+    {
+     "name": "Caesars Palace Dubai",
+     "type": "Hotel & Dining",
+     "distance": "2 min"
+    }
+   ],
+   "marketTrends": [
+    {
+     "year": "2020",
+     "avgPrice": 7000000,
+     "roi": 4.8
+    },
+    {
+     "year": "2021",
+     "avgPrice": 8200000,
+     "roi": 5.3
+    },
+    {
+     "year": "2022",
+     "avgPrice": 9500000,
+     "roi": 5.9
+    },
+    {
+     "year": "2023",
+     "avgPrice": 10800000,
+     "roi": 6.4
+    },
+    {
+     "year": "2024",
+     "avgPrice": 12000000,
+     "roi": 7
+    },
+    {
+     "year": "2025",
+     "avgPrice": 13500000,
+     "roi": 7.5
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "name": "Jumeirah Bay",
+   "slug": "jumeirah-bay",
+   "description": "Dubai's most exclusive island address — home to the Bulgari Resort and ultra-private mega-mansions for the global elite. Severe supply constraints ensure enduring scarcity premium.",
+   "heroImage": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&q=80&w=1600",
+   "highlights": [
+    "Bulgari Resort",
+    "Ultra-Private",
+    "Custom Mansions",
+    "Yacht Access",
+    "Scarce Supply"
+   ],
+   "avgPrice": 85000000,
+   "totalProperties": 8,
+   "roi": 4.9,
+   "nearbyAmenities": [
+    {
+     "name": "Dubai International Airport",
+     "type": "Airport",
+     "distance": "25 min"
+    },
+    {
+     "name": "Bulgari Resort & Spa",
+     "type": "Hotel & Dining",
+     "distance": "On-Island"
+    },
+    {
+     "name": "City Walk",
+     "type": "Shopping",
+     "distance": "15 min"
+    }
+   ],
+   "marketTrends": [
+    {
+     "year": "2020",
+     "avgPrice": 48000000,
+     "roi": 2.9
+    },
+    {
+     "year": "2021",
+     "avgPrice": 57000000,
+     "roi": 3.4
+    },
+    {
+     "year": "2022",
+     "avgPrice": 66000000,
+     "roi": 3.9
+    },
+    {
+     "year": "2023",
+     "avgPrice": 75000000,
+     "roi": 4.4
+    },
+    {
+     "year": "2024",
+     "avgPrice": 85000000,
+     "roi": 4.9
+    },
+    {
+     "year": "2025",
+     "avgPrice": 98000000,
+     "roi": 5.5
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "name": "Al Barari",
+   "slug": "al-barari",
+   "description": "The new paradigm of UHNW living. A secluded eco-paradise and hidden sanctuary of botanical lakes, offering ultra-private, nature-immersed luxury estates designed for multi-generational wealth preservation.",
+   "heroImage": "/al-barari.jpg",
+   "highlights": [
+    "Botanical Gardens",
+    "Private Lakes",
+    "Ultra-Privacy",
+    "Nature-Immersed Estates",
+    "Forest Sanctuaries"
+   ],
+   "avgPrice": 18500000,
+   "totalProperties": 14,
+   "roi": 5.8,
+   "nearbyAmenities": [
+    {
+     "name": "Dubai International Airport",
+     "type": "Airport",
+     "distance": "25 min"
+    },
+    {
+     "name": "Al Barari Farm Restaurant",
+     "type": "Dining",
+     "distance": "On-Site"
+    },
+    {
+     "name": "Dubai Hills Mall",
+     "type": "Shopping",
+     "distance": "15 min"
+    }
+   ],
+   "marketTrends": [
+    {
+     "year": "2020",
+     "avgPrice": 12000000,
+     "roi": 5.5
+    },
+    {
+     "year": "2021",
+     "avgPrice": 13500000,
+     "roi": 5.6
+    },
+    {
+     "year": "2022",
+     "avgPrice": 15000000,
+     "roi": 5.6
+    },
+    {
+     "year": "2023",
+     "avgPrice": 16500000,
+     "roi": 5.7
+    },
+    {
+     "year": "2024",
+     "avgPrice": 18500000,
+     "roi": 5.8
+    },
+    {
+     "year": "2025",
+     "avgPrice": 20500000,
+     "roi": 5.8
+    }
+   ]
+  }
+ ],
+ "home-communities": [
+  {
+   "id": "1",
+   "title": "Palm Jumeirah",
+   "tag": "Waterfront",
+   "propertyCount": "24",
+   "imageUrl": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=800",
+   "isActive": true,
+   "displayOrder": 1,
+   "description": "The world's most iconic man-made island, Palm Jumeirah represents the pinnacle of Dubai's luxury real estate.",
+   "avgPrice": 38000000,
+   "roi": 7.2,
+   "highlights": [
+    "Private Beaches",
+    "World-Class Dining",
+    "5-Star Hotels",
+    "Marina & Yacht Clubs"
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Dubai Hills Estate",
+   "tag": "Golf Course",
+   "propertyCount": "18",
+   "imageUrl": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=80&w=800",
+   "isActive": true,
+   "displayOrder": 2,
+   "description": "A master-planned community by Emaar featuring an 18-hole championship golf course and 1.45 million sq ft of parks.",
+   "avgPrice": 15000000,
+   "roi": 8.5,
+   "highlights": [
+    "Championship Golf Course",
+    "Dubai Hills Mall",
+    "Central Park",
+    "International Schools"
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Downtown Dubai",
+   "tag": "City Center",
+   "propertyCount": "32",
+   "imageUrl": "https://images.unsplash.com/photo-1604999565976-8913ad2ddb7c?auto=format&fit=crop&q=80&w=800",
+   "isActive": true,
+   "displayOrder": 3,
+   "description": "The beating heart of Dubai, home to Burj Khalifa and the Dubai Fountain. Unparalleled skyline dominance.",
+   "avgPrice": 22000000,
+   "roi": 6.5,
+   "highlights": [
+    "Burj Khalifa Views",
+    "Dubai Mall",
+    "Opera District",
+    "Branded Residences"
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Emirates Hills",
+   "tag": "Exclusive Mansions",
+   "propertyCount": "12",
+   "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800",
+   "isActive": true,
+   "displayOrder": 4,
+   "description": "The Beverly Hills of the Middle East. Sprawling golf-course estates designed for multi-generational wealth preservation.",
+   "avgPrice": 45000000,
+   "roi": 5.8,
+   "highlights": [
+    "Golf Course Estates",
+    "Gated Community",
+    "Elite Neighbours",
+    "Custom Mansions"
+   ]
+  },
+  {
+   "id": "5",
+   "title": "Bluewaters Island",
+   "tag": "Luxury Island",
+   "propertyCount": "15",
+   "imageUrl": "https://images.unsplash.com/photo-1551038247-3d935d1b8a5b?auto=format&fit=crop&q=80&w=800",
+   "isActive": true,
+   "displayOrder": 5,
+   "description": "A vibrant island destination adjacent to JBR, home to Ain Dubai — the world's largest observation wheel.",
+   "avgPrice": 12000000,
+   "roi": 7,
+   "highlights": [
+    "Ain Dubai",
+    "Beachfront Access",
+    "Caesars Resort",
+    "Retail & Dining"
+   ]
+  },
+  {
+   "id": "6",
+   "title": "Jumeirah Bay",
+   "tag": "Ultra-Prime Island",
+   "propertyCount": "8",
+   "imageUrl": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&q=80&w=800",
+   "isActive": true,
+   "displayOrder": 6,
+   "description": "Dubai's most exclusive island address. Home to the Bulgari Resort and ultra-private mega-mansions for the global elite.",
+   "avgPrice": 85000000,
+   "roi": 4.9,
+   "highlights": [
+    "Bulgari Resort",
+    "Ultra-Private",
+    "Custom Mansions",
+    "Yacht Access"
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "id": 1,
+   "slug": "ai-reshaping-luxury-real-estate",
+   "title": "How AI is Reshaping Dubai's Luxury Real Estate Market in 2026",
+   "category": "MARKET INTELLIGENCE",
+   "date": "FEB 24, 2026",
+   "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=800&h=600",
+   "excerpt": "",
+   "metaTitle": "AI in Dubai Real Estate 2026 | Helaleh",
+   "metaDesc": "Discover how artificial intelligence and predictive analytics are transforming how UHNWIs invest in Dubai's ultra-luxury property market.",
+   "keywords": "",
+   "content": "<p>The integration of Artificial Intelligence in real estate has moved beyond simple automation; it is now the cornerstone of hyper-personalized asset acquisition. In 2026, Dubai stands at the forefront of this revolution.</p><p>At Helaleh, our proprietary algorithms analyze decades of transaction data, market sentiment, infrastructure development timelines, and global capital flows to identify emerging ultra-prime opportunities months before market awareness.</p><h3>The Three Pillars of AI-Driven Acquisition:</h3><p><strong>1. Predictive Neighborhood Alpha</strong> – Our algorithms monitor 47 data points across each enclave: permitting activity, celebrity relocations, infrastructure completions, and wealth migration patterns.</p><p><strong>2. Off-Market Intelligence</strong> – Traditional listings are for the masses. Our AI scours private networks, family office portfolios, and pre-listing cycles to surface properties never marketed publicly.</p><p><strong>3. Comparative Asset Architecture</strong> – The algorithms position properties within your broader portfolio, calculate optimal leverage ratios, and recommend strategic repositioning to maximize after-tax returns.</p><p>For the global elite, this shift from emotional decisions to algorithmic precision represents a fundamental upgrade in how ultra-luxury real estate is acquired.</p>",
+   "status": "OPTIMIZED"
+  },
+  {
+   "id": 2,
+   "slug": "ultimate-guide-uae-golden-visa",
+   "title": "The Ultimate Guide to the UAE Golden Visa Through Property Investment",
+   "category": "NEWS & UPDATES",
+   "date": "FEB 15, 2026",
+   "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800&h=600",
+   "excerpt": "",
+   "metaTitle": "UAE Golden Visa Guide via Property Investment",
+   "metaDesc": "Secure your 10-year UAE residency through strategic real estate investment. A complete guide for global investors.",
+   "keywords": "",
+   "content": "<p>The UAE Golden Visa has transitioned from a mere residency perk to a fundamental component of global wealth structuring. Purchasing property valued at AED 2,000,000 or more unlocks a 10-year, renewable residency extending to immediate family and domestic staff.</p><h3>The Mechanics:</h3><p><strong>Residency Duration:</strong> 10 years, renewable indefinitely. No wealth requirements, minimum income, or complex bureaucratic hurdles.</p><p><strong>Family Coverage:</strong> Your spouse, children (up to age 25), and dependent parents are all included — critical for wealth preservation planning.</p><p><strong>Investment Flexibility:</strong> AED 2M in Dubai, Abu Dhabi, or any Emirate. Ready properties, off-plan developments, and commercial real estate all qualify.</p><h3>The Wealth Planning Advantage:</h3><p>For European, UK, and North American investors facing escalating wealth taxes, the Golden Visa is a strategic gateway. Combined with the UAE's 0% personal income tax and favorable corporate tax structures, it creates a compelling relocation framework.</p>",
+   "status": "OPTIMIZED"
+  },
+  {
+   "id": 3,
+   "slug": "rise-of-branded-residences",
+   "title": "The Rise of Branded Residences: A $5B Market",
+   "category": "MARKET INTELLIGENCE",
+   "date": "MAR 01, 2026",
+   "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=800&h=600",
+   "excerpt": "",
+   "metaTitle": "Branded Residences Dubai: A $5B Market",
+   "metaDesc": "Why UHNWIs are paying a 30% premium for Bugatti, Armani, and Bvlgari branded residences in Dubai.",
+   "keywords": "",
+   "content": "<p>The demand for Branded Residences in Dubai has exploded into a $5 Billion sector. For the global elite, a home is no longer just an asset; it is a brand statement. Collaborations with Bugatti, Bvlgari, and Baccarat are redefining turnkey luxury.</p><p>Investors are willing to pay a 25% to 35% premium for these properties. The appeal lies in the frictionless lifestyle: five-star concierge services, Michelin-starred dining in-house, and proprietary access to brand experiences unavailable to the general market.</p><h3>Market Dynamics:</h3><p><strong>Armani Residences (Dubai Harbour)</strong> – Entry at AED 4.5M, with penthouses at AED 22M+. Secondary market transactions show 18-24% appreciation since launch.</p><p><strong>Bvlgari Residences (Jumeirah Bay Island)</strong> – Exclusively 50 ultra-prime residences. Entry pricing locked at AED 35M+. Limited supply guarantees scarcity-driven appreciation.</p><p><strong>Bugatti Residences (Palm Jumeirah)</strong> – The automotive brand's entry into ultra-luxury residences represents a watershed moment. Pricing begins at AED 30M and extends beyond AED 100M for custom estates.</p>",
+   "status": "OPTIMIZED"
+  },
+  {
+   "id": 4,
+   "slug": "tax-arbitrage-dubai-relocation",
+   "title": "Tax Arbitrage: Why UHNWIs are Relocating to Dubai",
+   "category": "STRATEGIC ADVISORY",
+   "date": "FEB 28, 2026",
+   "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=800&h=600",
+   "excerpt": "",
+   "metaTitle": "Dubai Tax Arbitrage for UHNWIs",
+   "metaDesc": "Understand the financial mechanics driving billionaires to relocate their wealth and families to Dubai.",
+   "keywords": "",
+   "content": "<p>As global tax regimes become increasingly punitive, 'Tax Arbitrage' — the legal relocation of assets and residency to optimize tax liabilities — has made Dubai the wealth capital of the world. With 0% personal income tax, 0% capital gains tax, and a competitive corporate tax structure, the mathematical argument for relocating is undeniable.</p><h3>The Math:</h3><p><strong>Personal Income Tax:</strong> 0% in UAE vs. 37-45% in US, 45-50% in UK, 55%+ in Denmark. For a $1B portfolio generating $50M in annual dividends, the tax savings exceed $20M annually.</p><p><strong>Capital Gains Tax:</strong> 0% in UAE. For investors realizing $100M in gains annually, this represents $20M-$37M in annual savings depending on domicile.</p><p><strong>Wealth Tax:</strong> 0% in UAE. Several European jurisdictions levy annual wealth taxes of 0.5%-1.5% on net worth — all eliminated by UAE residency.</p><h3>Real Estate as the Anchor:</h3><p>Property acquisition in Dubai is the institutional gateway to tax optimization. By establishing UAE residency through premium real estate investment, ultra-high-net-worth individuals secure the legal foundation for comprehensive tax arbitrage.</p>",
+   "status": "OPTIMIZED"
+  },
+  {
+   "id": 5,
+   "slug": "inside-emirates-hills-mansions",
+   "title": "Inside the Ultra-Prime Mansions of Emirates Hills",
+   "category": "PROPERTY REVIEWS",
+   "date": "FEB 25, 2026",
+   "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800&h=600",
+   "excerpt": "",
+   "metaTitle": "Emirates Hills Mansions | Ultra-Prime Real Estate",
+   "metaDesc": "An exclusive look inside the 'Beverly Hills of Dubai' and why legacy wealth continues to invest here.",
+   "keywords": "",
+   "content": "<p>Often referred to as the 'Beverly Hills of the Middle East', Emirates Hills remains the undisputed sanctuary for legacy wealth in Dubai. Unlike vibrant coastal projects, Emirates Hills offers sprawling acreage, world-class golf course views, and absolute privacy.</p><p>The mansions here are custom-built masterpieces. Recent transactions in 2026 have shattered price-per-square-foot records, driven by severe supply constraints and the undeniable appeal of golf-course adjacency for the ultra-wealthy.</p><h3>Estate Characteristics:</h3><p><strong>Land Plots:</strong> Ranging from 20,000 to 100,000+ square feet. Plot scarcity is the primary driver of appreciation. New plots are rarely released.</p><p><strong>Mansion Specifications:</strong> Homes typically span 15,000 to 35,000 square feet with 6-12 bedroom suites, resort-quality amenities (wine cellars, spa facilities, private cinemas), and architecture by internationally acclaimed firms.</p><p><strong>Market Positioning:</strong> Entry prices begin at AED 20M but rapidly escalate to AED 45M-AED 75M+ for signature estates with optimal positioning.</p><h3>Why Legacy Wealth Holds:</h3><p>Emirates Hills is where old money resides. Multi-generational family offices acquired estates 15-20 years ago at AED 8M-AED 15M. Those same properties now command AED 50M+. The compound appreciation rivals equity market returns with the added benefit of tangible, architectural prestige.</p>",
+   "status": "OPTIMIZED"
+  }
+ ],
+ "near-completion-projects": [
+  {
+   "id": "1",
+   "title": "Orla by Dorchester Collection",
+   "developer": "Omniyat",
+   "location": "Palm Jumeirah",
+   "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800&h=600",
+   "handover": "Q4 2026",
+   "progress": 85,
+   "entryPrice": "AED 25M+"
+  },
+  {
+   "id": "2",
+   "title": "Bugatti Residences",
+   "developer": "Binghatti",
+   "location": "Business Bay",
+   "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=800&h=600",
+   "handover": "Q1 2027",
+   "progress": 78,
+   "entryPrice": "AED 18M+"
+  },
+  {
+   "id": "3",
+   "title": "Keturah Reserve",
+   "developer": "MAG",
+   "location": "Meydan",
+   "image": "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&q=80&w=800&h=600",
+   "handover": "Q3 2026",
+   "progress": 92,
+   "entryPrice": "AED 12M+"
+  },
+  {
+   "id": "4",
+   "title": "Cavalli Couture",
+   "developer": "DAMAC",
+   "location": "Dubai Water Canal",
+   "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800&h=600",
+   "handover": "Q4 2026",
+   "progress": 80,
+   "entryPrice": "AED 16M+"
+  }
+ ],
+ "global-settings": {
+  "whatsappNumber": "+971 50 203 8457",
+  "supportEmail": "info@helaleh.com",
+  "headquartersAddress": "Dubai, United Arab Emirates",
+  "metaPixelId": "",
+  "facebookMetaTag": "",
+  "googleTagId": "",
+  "googleTagManagerId": "",
+  "googleAnalyticsId": ""
+ }
+}
