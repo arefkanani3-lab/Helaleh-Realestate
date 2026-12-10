@@ -36,7 +36,8 @@ export default function About() {
       className="bg-[#0a0a0a] min-h-screen pt-32 pb-24"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-24">
-        <motion.div variants={fadeUp} className="max-w-4xl mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-20 items-center mb-24">
+        <motion.div variants={fadeUp} className="max-w-4xl">
           <p className="text-[#D4AF37] text-xs tracking-[0.4em] uppercase mb-6 font-medium">Our Ethos</p>
           <h1 className="font-serif text-4xl md:text-6xl text-white leading-tight mb-8">
             The Helaleh Standard: <br />
@@ -46,6 +47,19 @@ export default function About() {
             Helaleh Real Estate advises international buyers and investors in two of the world's most desirable property markets: Spain and Dubai. Based in Spain and active in Dubai, Helaleh guides clients buying on the Costa del Sol, in Madrid and Barcelona, in Dubai's prime communities — and those moving between the two, combining market data with a personal, discreet service.
           </p>
         </motion.div>
+
+        <motion.div variants={fadeUp} className="relative max-w-md w-full mx-auto lg:mx-0 lg:justify-self-end" data-testid="about-portrait">
+          <div className="hidden sm:block absolute -inset-3 border border-[#D4AF37]/30 rounded-2xl translate-x-4 translate-y-4" aria-hidden="true" />
+          <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10">
+            <img src="/helaleh-about.jpg" alt="Helaleh, founder of Helaleh Real Estate" className="w-full h-full object-cover object-top" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/70 via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-6">
+              <p className="font-serif text-2xl text-white">Helaleh</p>
+              <p className="text-[#D4AF37] text-[10px] tracking-[0.3em] uppercase mt-1">Founder · Spain &amp; Dubai</p>
+            </div>
+          </div>
+        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {sections.map((section, i) => (

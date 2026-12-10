@@ -93,6 +93,20 @@ export default function Contact() {
             transition={{ delay: 0.2 }}
           >
             <div className="space-y-12">
+              <div className="flex flex-col sm:flex-row items-center sm:items-end gap-6" data-testid="contact-portrait">
+                <div className="relative w-48 sm:w-56 aspect-[3/4] rounded-2xl overflow-hidden border border-[#D4AF37]/25 shrink-0">
+                  <img src="/helaleh-contact.jpg" alt="Helaleh" className="w-full h-full object-cover object-top" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/50 via-transparent to-transparent" />
+                </div>
+                <div className="text-center sm:text-left">
+                  <p className="text-[#D4AF37] text-[10px] tracking-[0.3em] uppercase mb-3">Speak Directly With</p>
+                  <p className="font-serif text-3xl text-white mb-2">Helaleh</p>
+                  <p className="text-white/40 text-sm leading-relaxed max-w-xs">
+                    Every enquiry is answered personally — in Spain or in Dubai.
+                  </p>
+                </div>
+              </div>
+
               <div>
                 <p className="text-white/30 text-[10px] tracking-[0.3em] uppercase mb-4">VIP Concierge Email</p>
                 <a
