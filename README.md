@@ -2,20 +2,17 @@
 
 Rebranded from the Genesis Real Estate site. Design and features are unchanged.
 
-## Hosting on Cloudflare Pages (recommended)
-1. Push this folder to a new GitHub repository (e.g. `helaleh-website`).
-2. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → choose the repo.
-3. Build settings:
-   - Framework preset: None
-   - Build command: `npx vite build`
-   - Build output directory: `dist/public`
-4. Settings → Variables and secrets → add `WEB3FORMS_KEY` (free key from web3forms.com, registered with info@helaleh.com) so contact-form leads arrive by email.
-5. Custom domains → add `helaleh.com` and `www.helaleh.com`.
+## Hosting on Cloudflare (Workers)
+Connected to GitHub as the Worker `helaleh-realestate`:
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy` (reads `wrangler.jsonc`)
+- Secret: `WEB3FORMS_KEY` (free key from web3forms.com) so contact-form leads arrive by email.
+- Custom domains: `helaleh.com`, `www.helaleh.com`
 
-On Cloudflare, the `/api/*` routes are served by `functions/api/[[path]].js` from
-`functions/_data/site-data.json`. To change listings, communities, articles or the
-WhatsApp number, edit that JSON and push. The admin panel (`/helaleh-os`) needs the
-original Express + Postgres server and is read-only on Cloudflare.
+`worker/index.js` answers `/api/*` from `functions/_data/site-data.json` and serves the
+built site from `dist/public`. To change listings, communities, articles or the WhatsApp
+number, edit that JSON and push. The admin panel (`/helaleh-os`) needs the original
+Express + Postgres server and is read-only on Cloudflare.
 
 ## Contact details
 - Phone / WhatsApp: +971 50 203 8457 (`whatsappNumber` in `functions/_data/site-data.json`)
