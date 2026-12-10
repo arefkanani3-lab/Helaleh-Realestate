@@ -5,19 +5,35 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     q: "What makes Helaleh different?",
-    a: "Helaleh combines elite human advisory with cutting-edge AI technology, offering bespoke selections and off-market listings."
+    a: "Helaleh works in two markets, Spain and Dubai, and specialises in clients who move between them: Gulf residents buying in Spain and European buyers investing in Dubai. You get one advisor, private shortlists and clear numbers for every property."
   },
   {
-    q: "Can I purchase property in Dubai using Cryptocurrency?",
-    a: "Yes. Helaleh facilitates seamless transactions using major cryptocurrencies (BTC, USDT) through regulated partners."
+    q: "Can I buy property in Spain if I live in the UAE?",
+    a: "Yes. Non-residents can buy property in Spain. You will need an NIE (foreigner tax number) and usually a Spanish bank account, and we recommend an independent lawyer. Viewings can be done by live video and the purchase can be signed by power of attorney."
+  },
+  {
+    q: "What taxes do I pay when buying in Spain?",
+    a: "For resale homes you pay a regional transfer tax (ITP) — 7% in Andalusia, including the Costa del Sol, and 6% in Madrid. New builds pay 10% VAT plus stamp duty (AJD), about 1.2–1.5% depending on the region. Notary, land registry and legal fees come on top. Your lawyer confirms the exact figures for your purchase."
+  },
+  {
+    q: "Does buying property in Spain give me residency?",
+    a: "Not on its own. Spain ended its investor golden visa in April 2025. We plan your purchase and connect you with immigration lawyers who confirm the right visa for your situation."
+  },
+  {
+    q: "I have heard about a new tax on non-EU buyers in Spain. Does it apply?",
+    a: "A tax of up to 100% on non-resident, non-EU buyers has been proposed by the Spanish government, but it has not been passed into law. We follow it closely and will confirm the current rules before you commit to any purchase."
   },
   {
     q: "How does purchasing property help me get a UAE Golden Visa?",
-    a: "Investing AED 2M+ qualifies you for a 10-Year Golden Visa. Our concierge handles the entire process."
+    a: "Property in Dubai worth AED 2 million or more — ready, off-plan or mortgaged — can qualify you for the renewable 10-year UAE Golden Visa. We align your purchase with the requirements and coordinate the application with trusted specialists."
   },
   {
     q: "Are there any property taxes in Dubai?",
-    a: "No. Dubai offers a 0% tax environment on income, capital gains, and property."
+    a: "There is no annual property tax and no personal income tax in Dubai. Buyers pay a one-off 4% Dubai Land Department transfer fee, usually in full, plus small registration and trustee fees."
+  },
+  {
+    q: "Can I pay in euros, dirhams or cryptocurrency?",
+    a: "Spanish purchases are completed in euros and Dubai purchases in dirhams. Some Dubai developers accept cryptocurrency through regulated payment providers; availability depends on the property, so we confirm the options case by case."
   }
 ];
 

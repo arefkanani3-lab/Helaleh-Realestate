@@ -32,14 +32,14 @@ const phases = [
   {
     number: "02",
     title: "VIP Government Liaison",
-    description: "No queues, no paperwork. Our dedicated concierge team handles all interactions with the Dubai Land Department (DLD) and Immigration (GDRFA). Your applications are fast-tracked through exclusive VIP channels.",
+    description: "Less queueing, less paperwork. We coordinate with trusted specialists for your Dubai Land Department (DLD) and Immigration (GDRFA) steps. Your applications are fast-tracked through exclusive VIP channels.",
     icon: <Landmark className="text-[#D4AF37]" size={24} />,
     tag: "Phase II"
   },
   {
     number: "03",
     title: "Private Medical & Processing",
-    description: "We coordinate all necessary procedures with absolute discretion. From private VIP medical fitness tests to biometrics, you are escorted personally by our team, ensuring maximum comfort and speed.",
+    description: "We coordinate all necessary procedures with absolute discretion. From private VIP medical fitness tests to biometrics, you are guided through each appointment, ensuring maximum comfort and speed.",
     icon: <Activity className="text-[#D4AF37]" size={24} />,
     tag: "Phase III"
   },
@@ -77,10 +77,10 @@ export default function RelocationConcierge() {
               <span className="italic text-white/90">Legacy.</span>
             </h1>
             <h2 className="text-white/80 text-xl md:text-2xl font-serif mb-8 leading-relaxed">
-              Frictionless VIP Relocation and 10-Year UAE Golden Visa Acquisition.
+              Relocation between Spain and Dubai, and the 10-Year UAE Golden Visa.
             </h2>
             <p className="text-white/50 text-lg leading-relaxed max-w-xl">
-              Relocating your life, family, and wealth should be as seamless as your lifestyle. Helaleh partners with elite legal experts and government liaisons to provide a fully managed, white-glove transition to Dubai. We handle the bureaucracy so you can focus on your future.
+              Relocating your life, family, and wealth should be as seamless as your lifestyle. Helaleh works with trusted lawyers and relocation specialists in both countries for a managed move to Dubai or to Spain. We handle the bureaucracy so you can focus on your future.
             </p>
           </motion.div>
 
@@ -93,18 +93,49 @@ export default function RelocationConcierge() {
             <img 
               src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80" 
               className="w-full h-full object-cover grayscale brightness-50 transition-transform duration-1000 group-hover:scale-110"
-              alt="Dubai Skyline Abstract"
+              alt="City skyline"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent" />
             <div className="absolute inset-0 bg-[#D4AF37]/5 mix-blend-overlay" />
           </motion.div>
         </div>
 
+        {/* Moving to Spain */}
+        <div className="mb-32 grid grid-cols-1 lg:grid-cols-2 gap-8" data-testid="spain-relocation">
+          <div className="p-10 bg-white/5 border border-[#D4AF37]/20 rounded-2xl">
+            <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-4 font-bold">Moving to Spain</p>
+            <h3 className="font-serif text-3xl text-white mb-6">From the Gulf to the Mediterranean</h3>
+            <p className="text-white/60 leading-relaxed mb-6">
+              Spain's investor "golden visa" ended in April 2025, so buying a home no longer grants residency on its own.
+              We plan your purchase and introduce you to independent immigration lawyers who confirm the right route for
+              your situation — for example a non-lucrative residence or a digital nomad visa.
+            </p>
+            <ul className="space-y-3 text-white/70 text-sm">
+              <li>· NIE tax number and Spanish bank account</li>
+              <li>· Independent lawyer, notary and land registry</li>
+              <li>· Schools, healthcare and settling-in contacts</li>
+            </ul>
+          </div>
+          <div className="p-10 bg-white/5 border border-[#D4AF37]/20 rounded-2xl">
+            <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-4 font-bold">Moving to Dubai</p>
+            <h3 className="font-serif text-3xl text-white mb-6">From Europe to the Gulf</h3>
+            <p className="text-white/60 leading-relaxed mb-6">
+              Property worth AED 2 million or more — ready, off-plan or mortgaged — can qualify you for the renewable
+              10-year UAE Golden Visa. We align your purchase with the requirements and coordinate the steps below.
+            </p>
+            <ul className="space-y-3 text-white/70 text-sm">
+              <li>· Golden Visa eligibility check before you buy</li>
+              <li>· DLD transfer (4% fee, usually paid by the buyer)</li>
+              <li>· Emirates ID, banking and settling-in contacts</li>
+            </ul>
+          </div>
+        </div>
+
         {/* Methodology Stepper */}
         <div className="mb-48 relative">
           <div className="text-center mb-24">
             <motion.h3 variants={fadeUp} className="font-serif text-3xl md:text-5xl text-white mb-6">
-              Relocation Methodology
+              Dubai Golden Visa: How It Works
             </motion.h3>
             <div className="w-24 h-px bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto" />
           </div>

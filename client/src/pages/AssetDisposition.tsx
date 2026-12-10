@@ -25,7 +25,7 @@ const phases = [
   {
     number: "01",
     title: "Precision Valuation",
-    description: "We discard guesswork. Utilizing proprietary AI-driven market analytics and decades of Dubai real estate intelligence, we accurately price your asset to ensure maximum yield without prolonged market exposure.",
+    description: "We discard guesswork. Utilizing proprietary AI-driven market analytics and in-depth knowledge of the Spanish and Dubai markets, we accurately price your asset to ensure maximum yield without prolonged market exposure.",
     icon: <BarChart3 className="text-[#D4AF37]" size={24} />,
     tag: "Phase I"
   },
@@ -77,7 +77,7 @@ export default function AssetDisposition() {
               <span className="italic text-white/90">Global Sale.</span>
             </h1>
             <h2 className="text-white/80 text-xl md:text-2xl font-serif mb-8 leading-relaxed">
-              Positioning Dubai’s Elite Real Estate for Maximum Return and Absolute Discretion.
+              Positioning Elite Real Estate in Spain and Dubai for Maximum Return and Absolute Discretion.
             </h2>
             <p className="text-white/50 text-lg leading-relaxed max-w-xl">
               Your property is a masterpiece, and it deserves to be presented as one. We do not simply 'list' properties; we launch them. Helaleh bypasses public noise to present your asset directly to our private network of UHNW individuals, global family offices, and elite wealth managers.

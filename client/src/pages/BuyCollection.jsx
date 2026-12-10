@@ -1,81 +1,21 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "wouter";
-import { useLocation } from "wouter";
+import { Link, useSearch } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { useFxRates, displayPrice, DISPLAY_CURRENCIES, propertyMarket, formatArea } from "@/lib/currency";
+import PrivateListingsCTA from "@/components/PrivateListingsCTA";
 
 const typeToLabel = {
-  apartments: "Apartments",
-  villas: "Villas",
-  penthouses: "Penthouses",
-  townhouses: "Townhouses",
-  plots: "Plots",
+  apartment: "Apartment", apartments: "Apartment",
+  villa: "Villa", villas: "Villa",
+  penthouse: "Penthouse", penthouses: "Penthouse",
+  townhouse: "Townhouse", townhouses: "Townhouse",
+  plot: "Plot", plots: "Plot",
   furnished: "Furnished",
 };
 
-const properties = [
-  {
-    id: 1,
-    title: "Opera District High-Rise",
-    location: "Downtown Dubai",
-    price: "AED 12,500,000",
-    specs: "3 Beds • 4 Baths • 3,200 sqft",
-    type: "Apartments",
-    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=800&h=600",
-    slug: "opera-district-high-rise"
-  },
-  {
-    id: 2,
-    title: "Signature Frond Estate",
-    location: "Palm Jumeirah",
-    price: "AED 85,000,000",
-    specs: "6 Beds • 8 Baths • 14,000 sqft",
-    type: "Villas",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800&h=600",
-    slug: "signature-frond-estate"
-  },
-  {
-    id: 3,
-    title: "Sky Penthouse at Address",
-    location: "Downtown Dubai",
-    price: "AED 32,000,000",
-    specs: "4 Beds • 5 Baths • 9,800 sqft",
-    type: "Penthouses",
-    image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&q=80&w=800&h=600",
-    slug: "sky-penthouse-address"
-  },
-  {
-    id: 4,
-    title: "Contemporary Fairway Home",
-    location: "Dubai Hills Estate",
-    price: "AED 9,500,000",
-    specs: "4 Beds • 5 Baths • 4,500 sqft",
-    type: "Townhouses",
-    image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=800&h=600",
-    slug: "contemporary-fairway-home"
-  },
-  {
-    id: 5,
-    title: "Bvlgari Island Custom Plot",
-    location: "Jumeira Bay Island",
-    price: "AED 150,000,000",
-    specs: "Plot • Sea Views • 25,000 sqft",
-    type: "Plots",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800&h=600",
-    slug: "bvlgari-island-custom-plot"
-  },
-  {
-    id: 6,
-    title: "Turnkey Botanical Mansion",
-    location: "Al Barari",
-    price: "AED 45,000,000",
-    specs: "5 Beds • 7 Baths • 12,000 sqft",
-    type: "Furnished",
-    image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&q=80&w=800&h=600",
-    slug: "turnkey-botanical-mansion"
-  }
-];
-
-const categories = ["All", "Apartments", "Villas", "Penthouses", "Townhouses", "Plots", "Furnished"];
+const categories = ["All", "Apartment", "Villa", "Penthouse", "Townhouse", "Plot", "Furnished"];
+const markets = ["All", "Spain", "Dubai"];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -87,20 +27,32 @@ const fadeUp = {
 };
 
 export default function BuyCollection() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [location] = useLocation();
+  const search = useSearch();
+  const params = useMemo(() => new URLSearchParams(search || ""), [search]);
+  const urlType = typeToLabel[(params.get("type") || "").toLowerCase()] || "";
+  const urlMarket = (params.get("market") || "").toLowerCase() === "spain" ? "Spain" : (params.get("market") || "").toLowerCase() === "dubai" ? "Dubai" : "All";
 
-  const selectedType = useMemo(() => {
-    const params = new URLSearchParams(location.split("?")[1] || "");
-    return (params.get("type") || "").toLowerCase();
-  }, [location]);
+  const [activeCategory, setActiveCategory] = useState(urlType || "All");
+  const [activeMarket, setActiveMarket] = useState(urlMarket);
+  const [currency, setCurrency] = useState("ORIGINAL");
+  useEffect(() => { setActiveCategory(urlType || "All"); }, [urlType]);
+  useEffect(() => { setActiveMarket(urlMarket); }, [urlMarket]);
 
-  const filteredProperties =
-    selectedType
-      ? properties.filter((property) => property.type.toLowerCase() === typeToLabel[selectedType]?.toLowerCase())
-      : activeCategory === "All"
-        ? properties
-        : properties.filter((property) => property.type.toLowerCase() === activeCategory.toLowerCase());
+  const { data: properties = [], isLoading } = useQuery({ queryKey: ["/api/properties"] });
+  const { data: fx } = useFxRates();
+
+  const filteredProperties = properties.filter((p) => {
+    const typeOk = activeCategory === "All" ||
+      (activeCategory === "Furnished" ? /furnish/i.test(`${p.type} ${p.description || ""}`) : String(p.type).toLowerCase() === activeCategory.toLowerCase());
+    const marketOk = activeMarket === "All" || propertyMarket(p) === activeMarket;
+    return typeOk && marketOk;
+  });
+
+  const heading = activeMarket === "Spain" ? "Property in Spain" : activeMarket === "Dubai" ? "Property in Dubai" :
+    activeCategory !== "All" ? `Buy ${activeCategory}s` : "Buy Your Dream Property";
+  const sub = activeMarket === "Spain" ? "Villas and apartments on the Costa del Sol, in Madrid and Barcelona." :
+    activeMarket === "Dubai" ? "Residences in Dubai's most prestigious communities." :
+    "Luxury residences in Spain and Dubai, tailored to your lifestyle.";
 
   return (
     <div className="min-h-screen bg-[#050505] pt-32 pb-20">
@@ -112,11 +64,31 @@ export default function BuyCollection() {
         className="max-w-7xl mx-auto px-6 mb-12"
       >
         <h1 className="text-5xl font-serif text-white mb-4">
-          {selectedType ? `Buy ${typeToLabel[selectedType] || "Properties"}` : "Buy Your Dream Property"}
+          {heading}
         </h1>
         <p className="text-gray-400 text-lg mb-10">
-          {selectedType ? `Filtered collection for ${typeToLabel[selectedType] || "all categories"}.` : "Discover Dubai's finest luxury residences tailored to your lifestyle."}
+          {sub}
         </p>
+
+        {/* Market + currency */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div className="flex bg-white/5 p-1 rounded-lg border border-white/10">
+            {markets.map((m) => (
+              <button key={m} onClick={() => setActiveMarket(m)} data-testid={`market-${m.toLowerCase()}`}
+                className={`px-5 py-2 rounded-md text-[11px] tracking-widest uppercase transition-all ${activeMarket === m ? "bg-[#D4AF37] text-[#1A1A1A]" : "text-white/50 hover:text-white"}`}>
+                {m === "All" ? "Spain & Dubai" : m}
+              </button>
+            ))}
+          </div>
+          <div className={`flex bg-white/5 p-1 rounded-lg border border-white/10 ${properties.length === 0 ? "hidden" : ""}`}>
+            {["ORIGINAL", ...DISPLAY_CURRENCIES].map((c) => (
+              <button key={c} onClick={() => setCurrency(c)} data-testid={`currency-${c.toLowerCase()}`}
+                className={`px-3 py-1.5 rounded-md text-[10px] tracking-widest uppercase transition-all ${currency === c ? "bg-white/15 text-white" : "text-white/40 hover:text-white"}`}>
+                {c === "ORIGINAL" ? "Local" : c}
+              </button>
+            ))}
+          </div>
+        </div>
 
         {/* Filter Tab UI */}
         <motion.div 
@@ -136,7 +108,7 @@ export default function BuyCollection() {
               }`}
               data-testid={`filter-${category.toLowerCase()}`}
             >
-              {category}
+              {category === "All" ? "All" : category === "Furnished" ? "Furnished" : `${category}s`}
             </button>
           ))}
         </motion.div>
@@ -157,7 +129,7 @@ export default function BuyCollection() {
               {/* Image */}
               <div className="w-full h-80 overflow-hidden relative">
                 <img
-                  src={property.image}
+                  src={property.images?.[0] || "/helaleh-logo-transparent.png"}
                   alt={property.title}
                   className="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-[1.5s]"
                 />
@@ -174,17 +146,17 @@ export default function BuyCollection() {
                 </h3>
 
                 <p className="text-gray-400 text-sm mb-6">
-                  {property.location}
+                  {property.community} · {propertyMarket(property)}
                 </p>
 
                 <div className="border-t border-white/10 my-4" />
 
                 <div className="flex flex-col gap-3">
                   <div className="text-white font-light text-sm">
-                    <span className="text-[#d4af37]">{property.price}</span>
+                    <span className="text-[#d4af37]">{displayPrice(property.price, property.currency, currency, fx, false)}</span>
                   </div>
                   <div className="text-gray-500 font-light text-sm">
-                    {property.specs}
+                    {property.bedrooms} Beds • {property.bathrooms} Baths • {formatArea(property.sqft, propertyMarket(property))}
                   </div>
                 </div>
               </div>
@@ -194,17 +166,10 @@ export default function BuyCollection() {
       </div>
 
       {/* Empty State */}
-      {filteredProperties.length === 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-7xl mx-auto px-6 py-20 text-center"
-        >
-          <p className="text-gray-400 text-lg">
-            No properties found in this category. Try another filter.
-          </p>
-        </motion.div>
+      {!isLoading && filteredProperties.length === 0 && (
+        <div className="max-w-7xl mx-auto px-6 py-10">
+          <PrivateListingsCTA market={activeMarket === "All" ? "all" : activeMarket} />
+        </div>
       )}
     </div>
   );

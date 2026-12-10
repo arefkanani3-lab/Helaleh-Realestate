@@ -8,7 +8,7 @@ export default function Footer() {
   const { data } = useQuery<GlobalSettings>({ queryKey: ["/api/global-settings"] });
   const whatsapp = data?.whatsappNumber || "+971 50 203 8457";
   const email = data?.supportEmail || "info@helaleh.com";
-  const address = data?.headquartersAddress || "Dubai, United Arab Emirates";
+  const address = data?.headquartersAddress || "Spain · Dubai, United Arab Emirates";
 
   return (
     <footer className="bg-[#1A1A1A] text-white" data-testid="footer">
@@ -25,7 +25,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-[#8E8E93] text-sm leading-relaxed max-w-xs">
-              Curating the finest luxury real estate in Dubai for the world's most discerning clientele.
+              Luxury homes and investments in Spain and Dubai, and the bridge between them.
             </p>
             <div className="flex items-center gap-4 mt-8">
               <a href="https://www.instagram.com/helaleh.munfort" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-[#333] flex items-center justify-center transition-colors hover:border-[#D4AF37]" data-testid="link-instagram">
@@ -42,9 +42,9 @@ export default function Footer() {
             <ul className="space-y-4">
               {[
                 { href: "/", label: "Home" },
-                { href: "/communities/palm-jumeirah", label: "Palm Jumeirah" },
-                { href: "/communities/dubai-hills-estate", label: "Dubai Hills Estate" },
-                { href: "/collection", label: "Featured Properties" },
+                { href: "/buy?market=Spain", label: "Property in Spain" },
+                { href: "/buy?market=Dubai", label: "Property in Dubai" },
+                { href: "/prestigious-enclaves", label: "Where We Work" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>
@@ -84,9 +84,6 @@ export default function Footer() {
                 <MapPin size={16} className="text-[#D4AF37] mt-0.5 flex-shrink-0" />
                 <div className="flex flex-col">
                   <span className="text-sm text-[#8E8E93]">{address}</span>
-                  <a href="https://maps.google.com/?q=Dubai,+United+Arab+Emirates" target="_blank" rel="noopener noreferrer" className="text-xs text-[#D4AF37] hover:text-[#F3E5AB] transition-colors mt-1 underline">
-                    View on Google Maps
-                  </a>
                 </div>
               </li>
               <li className="flex items-center gap-3">
@@ -106,8 +103,8 @@ export default function Footer() {
             &copy; 2026 Helaleh Real Estate. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <span className="text-xs text-[#8E8E93]">RERA Licensed</span>
-            <span className="text-xs text-[#8E8E93]">DLD Certified</span>
+            <span className="text-xs text-[#8E8E93]">Spain</span>
+            <span className="text-xs text-[#8E8E93]">Dubai</span>
           </div>
         </div>
       </div>

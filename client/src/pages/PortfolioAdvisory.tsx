@@ -77,7 +77,7 @@ export default function PortfolioAdvisory() {
               <span className="italic text-white/90">Wealth Creation.</span>
             </h1>
             <h2 className="text-white/80 text-xl md:text-2xl font-serif mb-8 leading-relaxed">
-              Building, optimizing, and scaling high-yield real estate portfolios in Dubai.
+              Building, optimizing, and scaling real estate portfolios across Spain and Dubai.
             </h2>
             <p className="text-white/50 text-lg leading-relaxed max-w-xl">
               Real estate investment at the highest level requires more than capital; it requires foresight. At Helaleh, we merge elite human market intelligence with proprietary AI analytics to identify lucrative opportunities—often long before they become public knowledge.

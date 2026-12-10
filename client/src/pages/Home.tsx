@@ -1,4 +1,7 @@
 import { useState, useEffect, useRef } from "react";
+import SpainDubaiBridge from "@/components/SpainDubaiBridge";
+import PrivateListingsCTA from "@/components/PrivateListingsCTA";
+import { useFxRates, displayPrice, DISPLAY_CURRENCIES, qualifiesForGoldenVisa, formatArea, propertyMarket, type Currency } from "@/lib/currency";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
@@ -21,18 +24,18 @@ const fadeUp = {
 };
 
 const typewriterPhrases = [
-  "Just sold: Penthouse Downtown - 25M...",
-  "Just Listed: AVA Dorchester Collection - Palm Jumeirah...",
-  "New Launch: Palm Central - Palm Jabel Ali...",
-  "Under Offer: District one Mansion - Mohammad Bin Rashid City...",
+  "Sea-view villas on the Costa del Sol...",
+  "Dubai off-plan with developer payment plans...",
+  "From the Gulf to Spain, from Europe to Dubai...",
+  "Private shortlists in Marbella, Madrid and Dubai...",
 ];
 
 const marketPulseItems = [
-  { emoji: "🔥", text: "Just Listed: Signature Mansion in Dubai Hills — AED 62M" },
-  { emoji: "💎", text: "Just Sold: Penthouse in Downtown — AED 45M" },
-  { emoji: "🏆", text: "New Launch: Emaar Beachfront Residences — Starting AED 18M" },
-  { emoji: "✨", text: "Exclusive: Bugatti Branded Villa, Palm Jumeirah — AED 120M" },
-  { emoji: "🔥", text: "Under Offer: Armani Residence, Burj Khalifa — AED 38M" },
+  { emoji: "🇪🇸", text: "Spain: Marbella · Madrid · Barcelona" },
+  { emoji: "🇦🇪", text: "Dubai: Palm · Downtown · Dubai Hills" },
+  { emoji: "✈️", text: "Gulf → Spain · Europe → Dubai" },
+  { emoji: "🛂", text: "Dubai Golden Visa from AED 2M" },
+  { emoji: "🔑", text: "Private shortlists on request" },
 ];
 
 function TypewriterText() {
@@ -180,7 +183,7 @@ function HeroSection() {
                 variants={fadeUp}
                 className="text-[#D4AF37] text-[10px] md:text-xs tracking-[0.4em] uppercase mb-8 font-medium"
               >
-                Dubai's Premier Luxury Brokerage
+                Luxury Real Estate · Spain &amp; Dubai
               </motion.p>
 
               <motion.h1
@@ -200,7 +203,7 @@ function HeroSection() {
                 variants={fadeUp}
                 className="text-white/50 text-base md:text-lg max-w-xl mb-12 leading-relaxed"
               >
-                Experience Dubai's finest real estate, tailored to your personal aesthetic through advanced AI.
+                Homes and investments in Spain and Dubai, and the bridge between them, matched to the way you want to live.
               </motion.p>
 
               <motion.div
@@ -247,9 +250,9 @@ function HeroSection() {
               <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-0 w-full md:w-auto">
                 <div className="bg-white/[0.04] backdrop-blur-xl rounded-xl border border-white/[0.06] flex flex-col sm:flex-row items-center divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06] w-full sm:w-auto">
                   {[
-                    { value: "150+", label: "Exclusive Listings" },
-                    { value: "AED 12B+", label: "Portfolio Value" },
-                    { value: "98%", label: "Client Satisfaction" },
+                    { value: "Spain & Dubai", label: "Two Markets, One Advisor" },
+                    { value: "EUR · AED", label: "Prices in Your Currency" },
+                    { value: "Search to Keys", label: "End-to-End Service" },
                   ].map((stat) => (
                     <div
                       key={stat.label}
@@ -352,7 +355,7 @@ function DubaiAdvantage() {
               Exceptional Rental Yields
             </h3>
             <p className="text-[#8E8E93] text-sm leading-relaxed">
-              Average 6-8% net rental returns.
+              Indicative 6-8% net rental returns (varies by community).
             </p>
           </motion.div>
 
@@ -392,7 +395,8 @@ function DubaiAdvantage() {
 }
 
 function FeaturedSection() {
-  const [currency, setCurrency] = useState<"AED" | "USD" | "BTC">("AED");
+  const [currency, setCurrency] = useState<Currency | "ORIGINAL">("ORIGINAL");
+  const { data: fx } = useFxRates();
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [showModal, setShowModal] = useState(false);
 
@@ -405,11 +409,8 @@ function FeaturedSection() {
   const [featuredIndex, setFeaturedIndex] = useState(0);
   const maxIndex = Math.max(0, featuredProperties.length - 3);
 
-  const getPrice = (price: number) => {
-    if (currency === "USD") return formatPrice(price / 3.67, "USD");
-    if (currency === "BTC") return `₿ ${(price / 350000).toFixed(4)}`;
-    return formatPrice(price, "AED");
-  };
+  const getPrice = (property: Property) =>
+    displayPrice(property.price, property.currency, currency, fx);
 
   return (
     <section id="featured" className="py-24 md:py-32 bg-[#0a0a0a]" data-testid="featured-section">
@@ -436,8 +437,8 @@ function FeaturedSection() {
             </motion.h2>
           </div>
           <motion.div variants={helalehReveal} className="flex flex-col items-end gap-4">
-            <div className="flex bg-white/5 p-1 rounded-lg border border-white/10 backdrop-blur-sm">
-              {(["AED", "USD", "BTC"] as const).map((curr) => (
+            <div className={`flex bg-white/5 p-1 rounded-lg border border-white/10 backdrop-blur-sm ${featuredProperties.length === 0 ? "hidden" : ""}`}>
+              {(["ORIGINAL", ...DISPLAY_CURRENCIES] as const).map((curr) => (
                 <button
                   key={curr}
                   onClick={() => setCurrency(curr)}
@@ -447,12 +448,12 @@ function FeaturedSection() {
                       : "text-white/40 hover:text-white"
                   }`}
                 >
-                  {curr}
+                  {curr === "ORIGINAL" ? "Local" : curr}
                 </button>
               ))}
             </div>
             <p className="text-white/40 text-sm max-w-md leading-relaxed text-right">
-              Hand-picked residences representing the pinnacle of luxury living in Dubai's most prestigious addresses.
+              Hand-picked residences on the Spanish coast, in Madrid and Barcelona, and at Dubai's most prestigious addresses.
             </p>
           </motion.div>
         </motion.div>
@@ -462,7 +463,7 @@ function FeaturedSection() {
             <Loader2 size={32} className="text-[#D4AF37] animate-spin" />
           </div>
         ) : featuredProperties.length === 0 ? (
-          <div className="text-center py-20 text-white/40">No featured properties available.</div>
+          <PrivateListingsCTA market="all" />
         ) : (
           <div className="relative">
             <button
@@ -501,12 +502,12 @@ function FeaturedSection() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
                       
-                      {/* Golden Visa Badge — only for properties >= AED 2,000,000 */}
-                      {property.price >= 2000000 && (
+                      {/* Golden Visa Badge — Dubai properties worth AED 2M or more */}
+                      {qualifiesForGoldenVisa(property) && (
                         <div className="absolute top-4 right-4 z-20">
                           <div className="px-3 py-1.5 bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA771C] rounded-full shadow-xl border border-white/20 flex items-center gap-1.5">
                             <Sparkles size={10} className="text-[#1A1A1A]" />
-                            <span className="text-[#1A1A1A] text-[9px] font-bold tracking-wider uppercase">Golden Visa Approved</span>
+                            <span className="text-[#1A1A1A] text-[9px] font-bold tracking-wider uppercase">Golden Visa Eligible</span>
                           </div>
                         </div>
                       )}
@@ -528,7 +529,7 @@ function FeaturedSection() {
                   <div className="px-1 pb-2 md:pb-0">
                     <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                       <p className="text-white font-serif text-xl leading-tight" data-testid={`text-price-${property.id}`}>
-                        {getPrice(property.price)}
+                        {getPrice(property)}
                       </p>
                       <span className="text-white/40 text-xs tracking-[0.1em] uppercase whitespace-nowrap">{property.type}</span>
                     </div>
@@ -546,7 +547,7 @@ function FeaturedSection() {
                         </div>
                         <div className="flex items-center gap-1.5 whitespace-nowrap">
                           <Maximize size={14} />
-                          <span className="text-sm">{property.sqft.toLocaleString()} sqft</span>
+                          <span className="text-sm">{formatArea(property.sqft, propertyMarket(property))}</span>
                         </div>
                       </div>
 
@@ -554,13 +555,13 @@ function FeaturedSection() {
                       <div className="absolute inset-0 flex items-center justify-between opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
                         <div className="flex items-center gap-4 flex-wrap">
                           <div className="flex flex-col">
-                            <span className="text-[9px] text-[#D4AF37] uppercase tracking-tighter font-bold">Projected ROI</span>
-                            <span className="text-sm text-white font-medium">8.5% Net</span>
+                            <span className="text-[9px] text-[#D4AF37] uppercase tracking-tighter font-bold">Market</span>
+                            <span className="text-sm text-white font-medium">{propertyMarket(property)}</span>
                           </div>
                           <div className="w-px h-6 bg-white/10" />
                           <div className="flex flex-col">
-                            <span className="text-[9px] text-[#D4AF37] uppercase tracking-tighter font-bold">Handover</span>
-                            <span className="text-sm text-white font-medium">Q4 2026</span>
+                            <span className="text-[9px] text-[#D4AF37] uppercase tracking-tighter font-bold">Price</span>
+                            <span className="text-sm text-white font-medium">{displayPrice(property.price, property.currency, "ORIGINAL", fx)}</span>
                           </div>
                         </div>
                       </div>
@@ -572,8 +573,6 @@ function FeaturedSection() {
               </div>
             </div>
             <div className="relative">
-              <p className="mt-3 text-[9px] uppercase tracking-[0.3em] text-white/25 text-center" data-testid="text-featured-version">v3.0</p>
-              <span className="absolute bottom-0 right-0 text-[8px] uppercase tracking-[0.3em] text-white/20" data-testid="text-featured-section-version">v3.6</span>
             </div>
             <div className="flex justify-center gap-2 mt-6">
               {Array.from({ length: Math.max(1, maxIndex + 1) }).map((_, index) => (
@@ -593,7 +592,6 @@ function FeaturedSection() {
               >
                 Explore All Properties
               </Link>
-              <span className="text-[9px] uppercase tracking-[0.3em] text-white/25" data-testid="text-explore-version">v3.1</span>
             </div>
           </div>
         )}
@@ -900,7 +898,7 @@ function CommunitiesSection() {
             variants={helalehReveal}
             className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-4 font-medium"
           >
-            Elite Enclaves
+            Elite Enclaves · Dubai
           </motion.p>
           <motion.h2 
             variants={helalehHeaderReveal}
@@ -1002,7 +1000,7 @@ function CTASection() {
       <div className="absolute inset-0 z-0">
         <img 
           src="https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&q=80" 
-          alt="Dubai Marina Night" 
+          alt="Luxury real estate at night" 
           className="w-full h-full object-cover scale-105"
         />
         <div className="absolute inset-0 bg-black/90 backdrop-blur-[2px]" />
@@ -1024,7 +1022,7 @@ function CTASection() {
             <span className="italic text-white/90">Awaits Discovery</span>
           </motion.h2>
           <motion.p variants={helalehReveal} className="text-white/50 text-base md:text-lg leading-relaxed mb-12 max-w-2xl mx-auto">
-            Beyond the public gaze lies Dubai's most prestigious real estate. Connect with our elite advisors for direct access to the city's finest off-market opportunities.
+            Beyond the public listings lie some of the finest homes in Spain and Dubai. Tell Helaleh what you are looking for and receive a private, off-market shortlist.
           </motion.p>
           
           <motion.div variants={helalehReveal} className="flex items-center justify-center mb-16">
@@ -1039,7 +1037,7 @@ function CTASection() {
 
           <motion.div variants={helalehReveal} className="pt-8 border-t border-white/5 overflow-hidden">
             <p className="text-[#D4AF37]/40 text-[9px] tracking-[0.3em] uppercase mb-12 font-bold">
-              EXPECT DIRECT ACCESS & OFFICIAL PARTNERSHIPS
+              LEADING DEVELOPERS IN DUBAI
             </p>
             
             <div className="relative">
@@ -1134,10 +1132,10 @@ function CTASection() {
                 {/* Styled Budget Dropdown */}
                 <select className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-5 py-4 text-white text-sm focus:border-[#D4AF37]/50 outline-none transition-all appearance-none cursor-pointer" required>
                   <option value="" className="bg-[#0a0a0a]">Select Investment Budget</option>
-                  <option value="under-5m" className="bg-[#0a0a0a]">Under 5M AED </option>
-                  <option value="5-15m" className="bg-[#0a0a0a]">5M - 15M AED</option>
-                  <option value="15-50m" className="bg-[#0a0a0a]">15M - 50M AED</option>
-                  <option value="50m+" className="bg-[#0a0a0a]">50M+ AED (Ultra-Luxury)</option>
+                  <option value="under-1.5m-eur" className="bg-[#0a0a0a]">Up to €1.5M (≈ AED 6M)</option>
+                  <option value="1.5-3m-eur" className="bg-[#0a0a0a]">€1.5M – 3M (≈ AED 6M – 12M)</option>
+                  <option value="3-10m-eur" className="bg-[#0a0a0a]">€3M – 10M (≈ AED 12M – 40M)</option>
+                  <option value="10m-plus-eur" className="bg-[#0a0a0a]">€10M+ (≈ AED 40M+)</option>
                 </select>
 
                 <button type="submit" className="w-full py-5 bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA771C] text-[#1A1A1A] rounded-xl text-[10px] tracking-[0.2em] uppercase font-bold mt-4 hover:opacity-90 transition-opacity">
@@ -1218,7 +1216,7 @@ function PrivateOffice() {
             variants={helalehReveal}
             className="text-[#8E8E93] text-sm md:text-lg tracking-wide max-w-2xl mx-auto"
           >
-            Guided by visionary leadership and executed by Dubai's most elite wealth advisors.
+            Personal, discreet advice from the first call to the keys, in Spain and in Dubai.
           </motion.p>
         </motion.div>
 
@@ -1248,7 +1246,7 @@ function PrivateOffice() {
             >
               <motion.p variants={helalehReveal} className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-4 font-bold">The Visionary</motion.p>
               <motion.h3 variants={helalehHeaderReveal} className="font-serif text-3xl md:text-5xl text-white mb-2">Helaleh</motion.h3>
-              <motion.p variants={helalehReveal} className="text-white/40 text-sm tracking-[0.2em] uppercase mb-10">CEO & Founder</motion.p>
+              <motion.p variants={helalehReveal} className="text-white/40 text-sm tracking-[0.2em] uppercase mb-10">Founder · Spain &amp; Dubai</motion.p>
               
               <motion.div variants={helalehReveal} className="relative mb-12">
                 <span className="absolute -top-10 -left-6 text-9xl text-white/[0.03] font-serif">"</span>
@@ -1306,7 +1304,7 @@ function MarketIntelligenceVault() {
               Playbook
             </motion.h2>
             <motion.p variants={helalehReveal} className="text-white/50 text-base md:text-lg leading-relaxed mb-12 max-w-xl">
-              Discover how global elites are legally structuring their real estate portfolios in Dubai for zero taxes, absolute privacy, and maximum yield.
+              How international buyers structure property purchases in Spain and Dubai: costs, taxes, residency options and timelines, explained in plain language.
             </motion.p>
 
             <motion.form variants={helalehReveal} onSubmit={handleSubmit} className="space-y-10 max-w-md">
@@ -1468,6 +1466,7 @@ export default function Home() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen">
       <HeroSection />
+      <SpainDubaiBridge />
       <DubaiAdvantage />
       <FeaturedSection />
       <ServicesSection />

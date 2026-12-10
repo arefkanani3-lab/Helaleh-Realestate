@@ -128,7 +128,7 @@ export default function Sell() {
                 variants={helalehReveal}
                 className="text-white/50 text-base md:text-lg leading-relaxed"
               >
-                Whether you're a homeowner ready to move on or an investor optimizing your portfolio, selling in Dubai demands more than just listing a property. It demands strategy, presence, and relentless follow-through. That's exactly what we bring.
+                Whether you're a homeowner ready to move on or an investor optimizing your portfolio, selling in Spain or Dubai demands more than just listing a property. It demands strategy, presence, and relentless follow-through. That's exactly what we bring.
               </motion.p>
             </motion.div>
           </div>

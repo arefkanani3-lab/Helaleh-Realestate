@@ -1,97 +1,5 @@
 {
- "properties": [
-  {
-   "id": "3",
-   "title": "Azure Beachfront Estate",
-   "slug": "azure-beachfront-estate",
-   "description": "Breathtaking beachfront estate spanning 18,000 sq ft on Palm Jumeirah.",
-   "details": "A commanding beachfront estate with direct sand access, sculpted landscaping, and resort-style amenities.",
-   "price": 68000000,
-   "currency": "AED",
-   "bedrooms": 7,
-   "bathrooms": 10,
-   "sqft": 18000,
-   "handoverDate": "Ready",
-   "type": "Villa",
-   "status": "Available",
-   "community": "Palm Jumeirah",
-   "communitySlug": "palm-jumeirah",
-   "address": "The Tip, Palm Jumeirah, Dubai",
-   "images": [
-    "/images/property-3.png",
-    "/images/property-3-bath.png"
-   ],
-   "amenities": [
-    "Private Beach",
-    "Yacht Pier",
-    "Lap Pool"
-   ],
-   "paymentPlan": "",
-   "featured": true,
-   "isLuxe": false
-  },
-  {
-   "id": "2",
-   "title": "Sky Penthouse at Address",
-   "slug": "sky-penthouse-address",
-   "description": "Full-floor penthouse on the 65th floor of Address Sky View.",
-   "details": "A full-floor penthouse with skyline views, private elevator access, and a grand entertaining terrace.",
-   "price": 32000000,
-   "currency": "AED",
-   "bedrooms": 4,
-   "bathrooms": 6,
-   "sqft": 9800,
-   "handoverDate": "Q2 2026",
-   "type": "Penthouse",
-   "status": "Off-Plan",
-   "community": "Downtown Dubai",
-   "communitySlug": "downtown-dubai",
-   "address": "Address Sky View, Downtown Dubai",
-   "images": [
-    "/images/property-2.png",
-    "/images/property-2-terrace.png"
-   ],
-   "amenities": [
-    "Rooftop Pool",
-    "Private Elevator",
-    "Concierge"
-   ],
-   "paymentPlan": "",
-   "featured": true,
-   "isLuxe": false
-  },
-  {
-   "id": "1",
-   "title": "The Royal Palm Villa",
-   "slug": "royal-palm-villa",
-   "description": "An extraordinary waterfront villa on Palm Jumeirah.",
-   "details": "A statement waterfront residence with timeless interiors, private beach access, and expansive entertaining spaces.",
-   "price": 45000000,
-   "currency": "AED",
-   "bedrooms": 6,
-   "bathrooms": 8,
-   "sqft": 14500,
-   "handoverDate": "Ready",
-   "type": "Villa",
-   "status": "Available",
-   "community": "Palm Jumeirah",
-   "communitySlug": "palm-jumeirah",
-   "address": "Frond N, Palm Jumeirah, Dubai",
-   "images": [
-    "/images/property-1.png",
-    "/images/property-1-interior.png"
-   ],
-   "amenities": [
-    "Private Beach",
-    "Infinity Pool",
-    "Home Cinema",
-    "Wine Cellar"
-   ],
-   "paymentPlan": "",
-   "featured": true,
-   "isLuxe": false
-  }
- ],
+ "properties": [],
  "communities": [
   {
    "id": "1",
@@ -772,7 +680,7 @@
  "global-settings": {
   "whatsappNumber": "+971 50 203 8457",
   "supportEmail": "info@helaleh.com",
-  "headquartersAddress": "Dubai, United Arab Emirates",
+  "headquartersAddress": "Spain · Dubai, United Arab Emirates",
   "metaPixelId": "",
   "facebookMetaTag": "",
   "googleTagId": "",

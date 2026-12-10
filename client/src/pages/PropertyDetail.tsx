@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { formatMoney, formatArea, propertyMarket } from "@/lib/currency";
+import ApproxPrices from "@/components/ApproxPrices";
 import { useRoute, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
@@ -335,7 +337,7 @@ function ConsultationSidebarForm() {
 import type { Property } from "@shared/schema";
 
 function formatPrice(price: number, currency: string = "AED"): string {
-  return `${currency} ${new Intl.NumberFormat("en-US").format(price)}`;
+  return formatMoney(price, currency);
 }
 
 function toEmbedUrl(url?: string) {
@@ -494,8 +496,9 @@ export default function PropertyDetail() {
               </div>
               <div className="h-1 w-1 rounded-full bg-white/30" />
               <div className="text-sm md:text-base font-medium" data-testid="text-property-price">
-                {formatPrice(property.price)}
+                {formatPrice(property.price, property.currency)}
               </div>
+              <ApproxPrices price={property.price} currency={property.currency} />
             </div>
           </div>
         </div>
@@ -506,7 +509,7 @@ export default function PropertyDetail() {
           <div className="flex min-w-max items-center gap-6 text-white/80">
             <div className="flex items-center gap-2" data-testid="text-spec-beds"><Bed size={16} className="text-[#D4AF37]" /> {property.bedrooms} Beds</div>
             <div className="flex items-center gap-2" data-testid="text-spec-baths"><Bath size={16} className="text-[#D4AF37]" /> {property.bathrooms} Baths</div>
-            <div className="flex items-center gap-2" data-testid="text-spec-sqft"><Maximize size={16} className="text-[#D4AF37]" /> {property.sqft.toLocaleString()} sqft</div>
+            <div className="flex items-center gap-2" data-testid="text-spec-sqft"><Maximize size={16} className="text-[#D4AF37]" /> {formatArea(property.sqft, propertyMarket(property))}</div>
             <div className="flex items-center gap-2" data-testid="text-spec-handover"><Calendar size={16} className="text-[#D4AF37]" /> {property.handoverDate}</div>
           </div>
         </div>

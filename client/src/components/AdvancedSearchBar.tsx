@@ -12,6 +12,7 @@ const DEVELOPERS = [
 ];
 
 export interface FilterState {
+  market: string;
   propertyType: string;
   bedrooms: string;
   minPrice: string;
@@ -217,6 +218,7 @@ export default function AdvancedSearchBar({ onSearch }: AdvancedSearchBarProps =
   const [filters, setFilters] = useState<FilterState>({
     propertyType: "",
     bedrooms: "",
+    market: "",
     minPrice: "",
     maxPrice: "",
     developer: "",
@@ -232,6 +234,7 @@ export default function AdvancedSearchBar({ onSearch }: AdvancedSearchBarProps =
       return;
     }
     const params = new URLSearchParams();
+    if (filters.market) params.set("market", filters.market);
     if (filters.propertyType) params.set("type", filters.propertyType);
     if (filters.bedrooms) params.set("beds", filters.bedrooms);
     if (filters.minPrice) params.set("minPrice", filters.minPrice);
@@ -245,7 +248,7 @@ export default function AdvancedSearchBar({ onSearch }: AdvancedSearchBarProps =
   const hasFilters = Object.entries(filters).some(([, v]) => v !== "" && v !== false);
 
   const clearAll = () => {
-    const empty: FilterState = { propertyType: "", bedrooms: "", minPrice: "", maxPrice: "", developer: "", nearCompletion: false };
+    const empty: FilterState = { market: "", propertyType: "", bedrooms: "", minPrice: "", maxPrice: "", developer: "", nearCompletion: false };
     setFilters(empty);
     if (onSearch) onSearch(empty);
   };
@@ -288,6 +291,15 @@ export default function AdvancedSearchBar({ onSearch }: AdvancedSearchBarProps =
 
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-3">
             <FilterSelect
+              label="Market"
+              value={filters.market}
+              onChange={(v) => set("market", v)}
+              options={[{ label: "Spain", value: "Spain" }, { label: "Dubai", value: "Dubai" }]}
+              placeholder="Spain & Dubai"
+              testId="select-market"
+            />
+            <div className="hidden lg:block w-px self-stretch bg-white/[0.08] flex-shrink-0 mb-1" />
+            <FilterSelect
               label="Property Type"
               value={filters.propertyType}
               onChange={(v) => set("propertyType", v)}
@@ -306,17 +318,17 @@ export default function AdvancedSearchBar({ onSearch }: AdvancedSearchBarProps =
             />
             <div className="hidden lg:block w-px self-stretch bg-white/[0.08] flex-shrink-0 mb-1" />
             <PriceInput
-              label="Min Price (AED)"
+              label={`Min Price (${filters.market === "Dubai" ? "AED" : "EUR"})`}
               value={filters.minPrice}
               onChange={(v) => set("minPrice", v)}
-              placeholder="e.g. 1 500 000"
+              placeholder={filters.market === "Dubai" ? "e.g. 5 000 000" : "e.g. 1 000 000"}
               testId="input-min-price"
             />
             <PriceInput
-              label="Max Price (AED)"
+              label={`Max Price (${filters.market === "Dubai" ? "AED" : "EUR"})`}
               value={filters.maxPrice}
               onChange={(v) => set("maxPrice", v)}
-              placeholder="e.g. 25 000 000"
+              placeholder={filters.market === "Dubai" ? "e.g. 25 000 000" : "e.g. 5 000 000"}
               testId="input-max-price"
             />
             <div className="hidden lg:block w-px self-stretch bg-white/[0.08] flex-shrink-0 mb-1" />

@@ -21,3 +21,11 @@ Express + Postgres server and is read-only on Cloudflare.
 ## Running the full server (optional, e.g. Replit)
 Needs `DATABASE_URL` (Postgres). Admin login: `ADMIN_USERNAME` (default `helaleh`) and
 `ADMIN_PASSWORD` env vars. Optional: `WEB3FORMS_KEY`, `PROPERTY_WEBHOOK_URL`.
+
+## Listings and currencies
+Add properties to `properties` in `functions/_data/site-data.json`:
+- Spain: price in euros with `"currency": "EUR"` (area shown in m²)
+- Dubai: price in dirhams with `"currency": "AED"` (area shown in sqft; Golden Visa badge from AED 2M)
+- `sqft` is always stored in square feet; Spain listings are converted to m² for display.
+Visitors can switch prices to EUR / AED / USD. Rates come from the European Central Bank via `/api/fx`
+(AED is pegged to USD at 3.6725). When there are no listings, pages show a "Request a Private Shortlist" box.

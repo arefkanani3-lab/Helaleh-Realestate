@@ -197,6 +197,25 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     res.status(204).send();
   });
 
+  // Exchange rates (EUR base, ECB via Frankfurter). AED is pegged to USD at 3.6725.
+  let fxCache: { at: number; body: any } | null = null;
+  app.get("/api/fx", async (_req, res) => {
+    if (fxCache && Date.now() - fxCache.at < 12 * 3600 * 1000) return res.json(fxCache.body);
+    for (const url of ["https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD", "https://api.frankfurter.app/latest?from=EUR&to=USD"]) {
+      try {
+        const r = await fetch(url);
+        if (!r.ok) continue;
+        const d: any = await r.json();
+        const usd = Number(d?.rates?.USD);
+        if (!usd) continue;
+        const body = { base: "EUR", date: d.date, rates: { EUR: 1, USD: usd, AED: +(usd * 3.6725).toFixed(4) } };
+        fxCache = { at: Date.now(), body };
+        return res.json(body);
+      } catch {}
+    }
+    res.status(503).json({ base: "EUR", rates: null });
+  });
+
   app.get("/api/global-settings", async (_req, res) => { res.json(await storage.getGlobalSettings()); });
   app.put("/api/global-settings", async (req, res) => {
     const result = updateGlobalSettingsSchema.safeParse(req.body);

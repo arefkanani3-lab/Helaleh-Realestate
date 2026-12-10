@@ -1,4 +1,6 @@
 import { useState, useMemo, useCallback } from "react";
+import { useFxRates, convert, propertyMarket, qualifiesForGoldenVisa, formatMoneyShort, formatArea, type FxRates } from "@/lib/currency";
+import PrivateListingsCTA from "@/components/PrivateListingsCTA";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
@@ -43,7 +45,13 @@ function isNearCompletion(property: Property): boolean {
   return false;
 }
 
-function applyFilters(properties: Property[], filters: FilterState): Property[] {
+function applyFilters(properties: Property[], filters: FilterState, fx?: FxRates | null): Property[] {
+  // Prices are entered in AED when the Dubai market is selected, otherwise in EUR.
+  const filterCurrency = filters.market === "Dubai" ? "AED" : "EUR";
+  const priceIn = (p: Property) => {
+    const v = convert(p.price, p.currency, filterCurrency, fx);
+    return v == null ? null : v;
+  };
   return properties.filter((p) => {
     // Property type
     if (filters.propertyType) {
@@ -56,16 +64,21 @@ function applyFilters(properties: Property[], filters: FilterState): Property[] 
       if (target !== null && p.bedrooms !== target) return false;
     }
 
+    // Market
+    if (filters.market && propertyMarket(p) !== filters.market) return false;
+
     // Min price
     if (filters.minPrice) {
       const min = parseFloat(filters.minPrice);
-      if (!isNaN(min) && p.price < min) return false;
+      const v = priceIn(p);
+      if (!isNaN(min) && v != null && v < min) return false;
     }
 
     // Max price
     if (filters.maxPrice) {
       const max = parseFloat(filters.maxPrice);
-      if (!isNaN(max) && p.price > max) return false;
+      const v = priceIn(p);
+      if (!isNaN(max) && v != null && v > max) return false;
     }
 
     // Developer — Property has no developer field; match against community as fallback
@@ -109,12 +122,12 @@ function PropertyCard({ property, index }: { property: Property; index: number }
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
 
           {/* Golden Visa badge */}
-          {property.price >= 2_000_000 && (
+          {qualifiesForGoldenVisa(property) && (
             <div className="absolute top-4 right-4 z-20">
               <div className="px-3 py-1.5 bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA771C] rounded-full shadow-xl border border-white/20 flex items-center gap-1.5">
                 <Sparkles size={10} className="text-[#1A1A1A]" />
                 <span className="text-[#1A1A1A] text-[9px] font-bold tracking-wider uppercase">
-                  Golden Visa Approved
+                  Golden Visa Eligible
                 </span>
               </div>
             </div>
@@ -143,7 +156,7 @@ function PropertyCard({ property, index }: { property: Property; index: number }
         <div className="px-1 pb-2">
           <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
             <p className="text-white font-serif text-xl leading-tight" data-testid={`text-price-${property.id}`}>
-              {formatAED(property.price)}
+              {formatMoneyShort(property.price, property.currency)}
             </p>
             <span className="text-white/40 text-xs tracking-[0.1em] uppercase whitespace-nowrap">
               {property.type}
@@ -163,7 +176,7 @@ function PropertyCard({ property, index }: { property: Property; index: number }
               </div>
               <div className="flex items-center gap-1.5 whitespace-nowrap">
                 <Maximize size={14} />
-                <span className="text-sm">{(property.sqft ?? 0).toLocaleString()} sqft</span>
+                <span className="text-sm">{formatArea(property.sqft ?? 0, propertyMarket(property))}</span>
               </div>
             </div>
 
@@ -172,9 +185,9 @@ function PropertyCard({ property, index }: { property: Property; index: number }
               <div className="flex items-center gap-4 flex-wrap">
                 <div className="flex flex-col">
                   <span className="text-[9px] text-[#D4AF37] uppercase tracking-tighter font-bold">
-                    Projected ROI
+                    Market
                   </span>
-                  <span className="text-sm text-white font-medium">8.5% Net</span>
+                  <span className="text-sm text-white font-medium">{propertyMarket(property)}</span>
                 </div>
                 <div className="w-px h-6 bg-white/10" />
                 <div className="flex flex-col">
@@ -227,6 +240,7 @@ export default function AdvancedSearchPage() {
   const { data: allProperties = [], isLoading } = useQuery<Property[]>({
     queryKey: ["/api/properties"],
   });
+  const { data: fx } = useFxRates();
 
   const [activeFilters, setActiveFilters] = useState<FilterState | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
@@ -239,8 +253,8 @@ export default function AdvancedSearchPage() {
   const displayedProperties = useMemo<Property[]>(() => {
     if (!hasSearched) return [];
     if (!activeFilters) return allProperties;
-    return applyFilters(allProperties, activeFilters);
-  }, [allProperties, activeFilters, hasSearched]);
+    return applyFilters(allProperties, activeFilters, fx);
+  }, [allProperties, activeFilters, hasSearched, fx]);
 
   const resultCount = displayedProperties.length;
   const totalCount = allProperties.length;
@@ -274,12 +288,12 @@ export default function AdvancedSearchPage() {
             <h1 className="font-serif text-4xl md:text-5xl text-white mb-4 tracking-tight">
               Find Your Perfect
               <span className="block bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA771C] bg-clip-text text-transparent">
-                Dubai Property
+                Home in Spain or Dubai
               </span>
             </h1>
 
             <p className="text-white/35 text-[13px] tracking-wide max-w-md mx-auto leading-relaxed">
-              Filter by type, bedrooms, budget, developer and more to surface exactly the asset you want.
+              Filter by market, type, bedrooms, budget, developer and more to surface exactly the asset you want.
             </p>
           </motion.div>
 
@@ -337,6 +351,8 @@ export default function AdvancedSearchPage() {
           <div className="flex items-center justify-center py-28" data-testid="loading-search">
             <Loader2 size={32} className="text-[#D4AF37] animate-spin" />
           </div>
+        ) : allProperties.length === 0 ? (
+          <div className="py-10"><PrivateListingsCTA market="all" /></div>
         ) : !hasSearched ? null : displayedProperties.length === 0 ? (
           <EmptyState searched={hasSearched} />
         ) : (

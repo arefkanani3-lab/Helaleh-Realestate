@@ -227,7 +227,7 @@ const communities: Community[] = [
 let globalSettings: GlobalSettings = {
   whatsappNumber: "+971 50 203 8457",
   supportEmail: "info@helaleh.com",
-  headquartersAddress: "Dubai, United Arab Emirates",
+  headquartersAddress: "Spain · Dubai, United Arab Emirates",
   metaPixelId: "",
   facebookMetaTag: "",
   googleTagId: "",

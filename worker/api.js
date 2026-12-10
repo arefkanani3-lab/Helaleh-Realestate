@@ -9,6 +9,39 @@ const json = (body, status = 200) =>
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
   });
 
+
+// Exchange rates (EUR base) from the European Central Bank via Frankfurter.
+// AED is pegged to USD at 3.6725. Cached for 12 hours at Cloudflare's edge.
+const AED_PER_USD = 3.6725;
+async function getFx(request) {
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheKey = new Request(new URL("/api/fx", request.url).toString());
+  if (cache) {
+    const hit = await cache.match(cacheKey);
+    if (hit) return hit;
+  }
+  const sources = [
+    "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD",
+    "https://api.frankfurter.app/latest?from=EUR&to=USD",
+  ];
+  for (const url of sources) {
+    try {
+      const r = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!r.ok) continue;
+      const d = await r.json();
+      const usd = d && d.rates && Number(d.rates.USD);
+      if (!usd) continue;
+      const res = new Response(
+        JSON.stringify({ base: "EUR", date: d.date, rates: { EUR: 1, USD: usd, AED: +(usd * AED_PER_USD).toFixed(4) } }),
+        { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=43200" } },
+      );
+      if (cache) await cache.put(cacheKey, res.clone());
+      return res;
+    } catch { /* try next source */ }
+  }
+  return json({ base: "EUR", rates: null }, 503);
+}
+
 const notFound = (what) => json({ message: `${what} not found` }, 404);
 
 export async function handleApi(request, env, parts) {
@@ -32,6 +65,8 @@ export async function handleApi(request, env, parts) {
         return json(data["near-completion-projects"]);
       case "global-settings":
         return json(data["global-settings"]);
+      case "fx":
+        return getFx(request);
       case "system-health":
         return json({ status: "ok", platform: "cloudflare-pages" });
     }

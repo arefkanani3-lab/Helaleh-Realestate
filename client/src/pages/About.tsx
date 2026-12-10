@@ -14,7 +14,7 @@ export default function About() {
   const sections = [
     {
       title: "Unrivaled Market Intelligence",
-      description: "Harnessing real-time data and AI to predict the next high-growth corridors in Dubai's dynamic landscape.",
+      description: "Harnessing real-time data and AI to spot the next high-growth areas in Spain and Dubai.",
       icon: <Zap className="text-[#D4AF37]" size={24} />
     },
     {
@@ -43,7 +43,7 @@ export default function About() {
             <span className="italic text-white/90">Where Technology Meets Ultra-Luxury</span>
           </h1>
           <p className="text-white/60 text-lg md:text-xl leading-relaxed">
-            Helaleh Real Estate is the ultimate authority in Dubai’s luxury sector. Specialized in high-stakes investments, we redefine the brokerage experience through a powerful synergy of artificial intelligence and elite human craftsmanship.
+            Helaleh Real Estate advises international buyers and investors in two of the world's most desirable property markets: Spain and Dubai. Based in Spain and active in Dubai, Helaleh guides clients buying on the Costa del Sol, in Madrid and Barcelona, in Dubai's prime communities — and those moving between the two, combining market data with a personal, discreet service.
           </p>
         </motion.div>
 

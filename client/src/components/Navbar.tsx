@@ -14,6 +14,8 @@ const navItems: NavItem[] = [
   {
     label: "Buy",
     children: [
+      { label: "Property in Spain", href: "/buy?market=Spain", description: "Costa del Sol, Madrid & Barcelona" },
+      { label: "Property in Dubai", href: "/buy?market=Dubai", description: "Palm, Downtown, Dubai Hills & more" },
       { label: "Apartments", href: "/collection?type=Apartment", description: "Luxury high-rise living" },
       { label: "Villas", href: "/collection?type=Villa", description: "Private estate residences" },
       { label: "Penthouses", href: "/collection?type=Penthouse", description: "Sky-high exclusivity" },
@@ -40,7 +42,7 @@ const navItems: NavItem[] = [
   {
     label: "Insight",
     children: [
-      { label: "Market Intelligence", href: "/market-intelligence", description: "Latest Dubai market analysis" },
+      { label: "Market Intelligence", href: "/market-intelligence", description: "Market analysis and insights" },
       { label: "Prestigious Enclaves", href: "/prestigious-enclaves", description: "Detailed community profiles" },
       { label: "News & Blog", href: "/blog", description: "Industry updates and trends" },
     ],
@@ -51,14 +53,13 @@ const navItems: NavItem[] = [
       { label: "Prime Asset Acquisition", href: "/services/acquisition", description: "Elite property sourcing" },
       { label: "Premium Asset Disposition", href: "/services/disposition", description: "Elite property selling" },
       { label: "Strategic Advisory", href: "/strategic-advisory", description: "Data-driven investment" },
-      { label: "Golden Visa & Relocation", href: "/services/relocation", description: "Seamless UAE transition" },
+      { label: "Golden Visa & Relocation", href: "/services/relocation", description: "Dubai Golden Visa & moving to Spain" },
     ],
   },
   {
     label: "More",
     children: [
       { label: "About Helaleh", href: "/about", description: "Our story and mission" },
-      { label: "Careers", href: "/careers", description: "Join our team" },
       { label: "FAQs", href: "/faqs", description: "Common questions answered" },
       { label: "Contact Us", href: "/contact", description: "Get in touch" },
     ],
@@ -398,7 +399,7 @@ export default function Navbar() {
                 </div>
 
                 <div className="mt-10 pt-6 border-t border-white/[0.06]">
-                  <p className="text-white/20 text-[10px] tracking-[0.2em] uppercase mb-3">Dubai's Premier Luxury Brokerage</p>
+                  <p className="text-white/20 text-[10px] tracking-[0.2em] uppercase mb-3">Luxury Real Estate · Spain &amp; Dubai</p>
                   <p className="text-white/30 text-xs leading-relaxed">
                     Curating extraordinary properties for the world's most discerning individuals.
                   </p>

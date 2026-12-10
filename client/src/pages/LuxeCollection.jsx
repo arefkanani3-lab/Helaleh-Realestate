@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { Link, useLocation, useSearch } from "wouter";
 import { Search, Loader2, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { useFxRates, displayPrice, propertyMarket, formatArea } from "@/lib/currency";
+import PrivateListingsCTA from "@/components/PrivateListingsCTA";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -26,6 +28,7 @@ export default function LuxeCollection() {
   const { data: properties = [], isLoading } = useQuery({
     queryKey: ["/api/properties"],
   });
+  const { data: fx } = useFxRates();
 
   // True only when explicitly on the /luxe route — keeps /collection showing all properties
   const isLuxeRoute = location === "/luxe" || location.startsWith("/luxe?");
@@ -116,11 +119,15 @@ export default function LuxeCollection() {
           <Loader2 size={32} className="text-[#D4AF37] animate-spin" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="max-w-3xl mx-auto px-6 py-20 text-center" data-testid="empty-state-collection">
-          <p className="text-[#D4AF37] text-xs tracking-[0.35em] uppercase mb-4">No Results</p>
-          <h3 className="font-serif text-2xl md:text-3xl text-white">
-            No exclusive assets match your criteria.
-          </h3>
+        <div className="px-6 py-16" data-testid="empty-state-collection">
+          {properties.length === 0 ? (
+            <PrivateListingsCTA market="all" />
+          ) : (
+            <div className="max-w-3xl mx-auto text-center">
+              <p className="text-[#D4AF37] text-xs tracking-[0.35em] uppercase mb-4">No Results</p>
+              <h3 className="font-serif text-2xl md:text-3xl text-white">No exclusive assets match your criteria.</h3>
+            </div>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl mx-auto px-6">
@@ -152,17 +159,17 @@ export default function LuxeCollection() {
                   </h3>
 
                   <p className="text-gray-400 text-sm mb-6">
-                    {property.community}
+                    {property.community} · {propertyMarket(property)}
                   </p>
 
                   <div className="border-t border-white/10 my-4" />
 
                   <div className="flex flex-col gap-3">
                     <div className="text-white font-light text-sm">
-                      <span className="text-[#d4af37]">{formatAED(property.price)}</span>
+                      <span className="text-[#d4af37]">{displayPrice(property.price, property.currency, "ORIGINAL", fx, false)}</span>
                     </div>
                     <div className="text-gray-500 font-light text-sm">
-                      {property.bedrooms} Beds • {property.bathrooms} Baths • {(property.sqft || 0).toLocaleString()} sqft
+                      {property.bedrooms} Beds • {property.bathrooms} Baths • {formatArea(property.sqft || 0, propertyMarket(property))}
                     </div>
                   </div>
                 </div>

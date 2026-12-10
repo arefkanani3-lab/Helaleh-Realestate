@@ -56,7 +56,7 @@ const steps = [
 ];
 
 const processingMessages = [
-  "Scanning AED 12B+ off-market portfolio...",
+  "Scanning private listings in Spain and Dubai...",
   "Filtering by architectural preferences...",
   "Calculating ROI for your lifestyle profile...",
   "Match Found: 98% Compatibility."
@@ -332,11 +332,11 @@ export default function AILifestyleModal({ isOpen, onClose }) {
   };
 
   const budgetOptions = [
-    { id: "tier1", main: "AED 2M — 5M", sub: "Premium Off-Plan & Residences" },
-    { id: "tier2", main: "AED 5M — 10M", sub: "Signature Villas & Penthouses" },
-    { id: "tier3", main: "AED 10M — 25M", sub: "Prime Estates & Mansions" },
-    { id: "tier4", main: "AED 25M — 50M", sub: "Ultra-Premium Estates" },
-    { id: "tier5", main: "AED 50M+", sub: "Trophy Assets & Custom Mansions" }
+    { id: "tier1", main: "Up to €1.5M", sub: "≈ AED 6M · Apartments, Townhouses & Off-Plan" },
+    { id: "tier2", main: "€1.5M — 3M", sub: "≈ AED 6M — 12M · Villas & Penthouses" },
+    { id: "tier3", main: "€3M — 6M", sub: "≈ AED 12M — 25M · Prime Estates" },
+    { id: "tier4", main: "€6M — 12M", sub: "≈ AED 25M — 50M · Ultra-Premium Estates" },
+    { id: "tier5", main: "€12M+", sub: "≈ AED 50M+ · Trophy Assets" }
   ];
 
   return (

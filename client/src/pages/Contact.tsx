@@ -123,7 +123,7 @@ export default function Contact() {
 
               <div className="pt-12 border-t border-white/5">
                 <p className="text-white/20 text-sm leading-relaxed max-w-sm italic">
-                  "Excellence is not an act, but a habit. We look forward to curating your Dubai legacy."
+                  "Excellence is not an act, but a habit. We look forward to finding your next address in Spain or Dubai."
                 </p>
               </div>
             </div>

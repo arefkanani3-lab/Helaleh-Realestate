@@ -47,7 +47,7 @@ export default function PrimeAssetAcquisition() {
               Elite Property Sourcing for the World's Most Discerning Investors.
             </h2>
             <p className="text-white/70 text-lg md:text-xl leading-relaxed mb-12 max-w-3xl mx-auto">
-              We do not simply search the market; we source the extraordinary. At Helaleh Real Estate, property acquisition is treated as a high-level corporate transaction. We secure Dubai's most coveted, off-market real estate, tailored exclusively to your strategic vision and investment portfolio.
+              We do not simply search the market; we source the extraordinary. At Helaleh Real Estate, property acquisition is treated as a high-level corporate transaction. We secure coveted, off-market real estate in Spain and Dubai, tailored exclusively to your strategic vision and investment portfolio.
             </p>
             <Link href="/consultation">
               <motion.button
@@ -77,7 +77,7 @@ export default function PrimeAssetAcquisition() {
               Beyond the Public Market.
             </h2>
             <p className="text-white/60 text-lg md:text-xl leading-relaxed">
-              Acquiring a trophy asset in Dubai requires more than browsing public listings. It demands strategic foresight, unrivaled market intelligence, and a deeply connected network. Whether you are seeking a signature waterfront mansion, a bespoke penthouse, or a high-yield investment portfolio, our tailored procurement process is designed to secure properties that align perfectly with your legacy. We act as your dedicated representatives, ensuring absolute discretion and maximum value optimization at every stage of the acquisition journey.
+              Acquiring a trophy asset in Marbella, Madrid or Dubai requires more than browsing public listings. It demands strategic foresight, unrivaled market intelligence, and a deeply connected network. Whether you are seeking a signature waterfront mansion, a bespoke penthouse, or a high-yield investment portfolio, our tailored procurement process is designed to secure properties that align perfectly with your legacy. We act as your dedicated representatives, ensuring absolute discretion and maximum value optimization at every stage of the acquisition journey.
             </p>
           </motion.div>
         </div>
@@ -133,7 +133,7 @@ export default function PrimeAssetAcquisition() {
               Initiate Your Acquisition Strategy
             </h2>
             <p className="text-white/60 text-lg md:text-xl leading-relaxed mb-12">
-              Partner with Helaleh Real Estate to navigate Dubai's ultra-luxury property market with confidence. Let our experts curate a selection of prime assets specifically for you.
+              Partner with Helaleh Real Estate to navigate the luxury property markets of Spain and Dubai with confidence. Let our experts curate a selection of prime assets specifically for you.
             </p>
             
             <div className="flex items-center justify-center">
