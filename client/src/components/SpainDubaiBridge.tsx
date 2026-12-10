@@ -32,7 +32,7 @@ const paths = [
     intro:
       "For Spanish and European buyers who want growth, rental income and a residency option in one of the world's most dynamic cities.",
     points: [
-      "10-year UAE Golden Visa with property worth AED 2M or more — ready, off-plan or mortgaged",
+      "10-year UAE Golden Visa with property worth AED 2M (about €470K) or more — ready, off-plan or mortgaged",
       "No personal income tax in the UAE",
       "4% Dubai Land Department transfer fee, usually paid by the buyer",
       "Developer payment plans on new launches, with the purchase managed remotely",
@@ -62,13 +62,28 @@ export default function SpainDubaiBridge() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px_1fr] xl:grid-cols-[1fr_300px_1fr] gap-8 lg:gap-8 items-stretch">
+          {/* Helaleh portrait: centre column on desktop, first on mobile */}
+          <motion.div
+            {...reveal}
+            className="order-first lg:order-none lg:col-start-2 lg:row-start-1 flex flex-col items-center justify-center"
+            data-testid="bridge-portrait"
+          >
+            <div className="relative w-56 sm:w-64 lg:w-full aspect-[9/16] max-h-[560px] rounded-t-full rounded-b-2xl overflow-hidden border border-[#D4AF37]/40 shadow-[0_30px_60px_-30px_rgba(212,175,55,0.35)]">
+              <img src="/helaleh-bridge.jpg" alt="Helaleh, real estate advisor in Spain and Dubai" className="w-full h-full object-cover object-top" loading="lazy" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/80 via-transparent to-transparent" />
+              <div className="absolute bottom-5 inset-x-0 text-center px-4">
+                <p className="font-serif text-2xl text-white">Helaleh</p>
+                <p className="text-[#D4AF37] text-[9px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.25em] uppercase mt-1 whitespace-nowrap">Based in Spain · Active in Dubai</p>
+              </div>
+            </div>
+          </motion.div>
           {paths.map((p, i) => (
             <motion.div
               key={p.title}
               {...reveal}
               transition={{ ...reveal.transition, delay: i * 0.12 }}
-              className="p-8 md:p-10 bg-[#111111] border border-[#d4af37]/25 rounded-xl flex flex-col"
+              className={`p-8 md:p-10 bg-[#111111] border border-[#d4af37]/25 rounded-xl flex flex-col lg:row-start-1 ${i === 0 ? "lg:col-start-1" : "lg:col-start-3"}`}
               data-testid={`bridge-card-${i}`}
             >
               <div className="flex items-start justify-between gap-4 mb-3">

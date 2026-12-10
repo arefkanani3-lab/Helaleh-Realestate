@@ -332,11 +332,11 @@ export default function AILifestyleModal({ isOpen, onClose }) {
   };
 
   const budgetOptions = [
-    { id: "tier1", main: "Up to €1.5M", sub: "≈ AED 6M · Apartments, Townhouses & Off-Plan" },
-    { id: "tier2", main: "€1.5M — 3M", sub: "≈ AED 6M — 12M · Villas & Penthouses" },
-    { id: "tier3", main: "€3M — 6M", sub: "≈ AED 12M — 25M · Prime Estates" },
-    { id: "tier4", main: "€6M — 12M", sub: "≈ AED 25M — 50M · Ultra-Premium Estates" },
-    { id: "tier5", main: "€12M+", sub: "≈ AED 50M+ · Trophy Assets" }
+    { id: "tier1", main: "Up to €1.5M", sub: "≈ $1.7M · Apartments, Townhouses & Off-Plan" },
+    { id: "tier2", main: "€1.5M — 3M", sub: "≈ $1.7M — 3.5M · Villas & Penthouses" },
+    { id: "tier3", main: "€3M — 6M", sub: "≈ $3.5M — 7M · Prime Estates" },
+    { id: "tier4", main: "€6M — 12M", sub: "≈ $7M — 14M · Ultra-Premium Estates" },
+    { id: "tier5", main: "€12M+", sub: "≈ $14M+ · Trophy Assets" }
   ];
 
   return (

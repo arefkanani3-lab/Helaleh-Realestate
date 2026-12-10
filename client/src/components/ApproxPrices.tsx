@@ -1,11 +1,12 @@
-import { useFxRates, convert, formatMoneyShort, normalizeCurrency, DISPLAY_CURRENCIES } from "@/lib/currency";
+import { useFxRates, convert, formatMoneyShort, normalizeCurrency, DISPLAY_CURRENCIES, type Currency } from "@/lib/currency";
 
-/** Small "≈ AED 10M · ≈ $ 2.7M" line next to a price, in the other two currencies. */
-export default function ApproxPrices({ price, currency }: { price: number; currency?: string | null }) {
+/** Secondary price line in the other currencies, e.g. "AED 8.5M · ≈ $ 2.3M". The original price is exact. */
+export default function ApproxPrices({ price, currency, main = "EUR" }: { price: number; currency?: string | null; main?: Currency }) {
   const { data: fx } = useFxRates();
   const from = normalizeCurrency(currency);
-  const parts = DISPLAY_CURRENCIES.filter((c) => c !== from)
+  const parts = DISPLAY_CURRENCIES.filter((c) => c !== main)
     .map((c) => {
+      if (c === from) return formatMoneyShort(price, from);
       const v = convert(price, from, c, fx);
       return v == null ? null : `≈ ${formatMoneyShort(v, c)}`;
     })

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import SpainDubaiBridge from "@/components/SpainDubaiBridge";
 import PrivateListingsCTA from "@/components/PrivateListingsCTA";
-import { useFxRates, displayPrice, DISPLAY_CURRENCIES, qualifiesForGoldenVisa, formatArea, propertyMarket, type Currency } from "@/lib/currency";
+import { useFxRates, priceLines, DISPLAY_CURRENCIES, DEFAULT_CURRENCY, qualifiesForGoldenVisa, formatArea, propertyMarket, type Currency } from "@/lib/currency";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
@@ -34,7 +34,7 @@ const marketPulseItems = [
   { emoji: "🇪🇸", text: "Spain: Marbella · Madrid · Barcelona" },
   { emoji: "🇦🇪", text: "Dubai: Palm · Downtown · Dubai Hills" },
   { emoji: "✈️", text: "Gulf → Spain · Europe → Dubai" },
-  { emoji: "🛂", text: "Dubai Golden Visa from AED 2M" },
+  { emoji: "🛂", text: "Dubai Golden Visa from AED 2M (≈ €470K)" },
   { emoji: "🔑", text: "Private shortlists on request" },
 ];
 
@@ -251,7 +251,7 @@ function HeroSection() {
                 <div className="bg-white/[0.04] backdrop-blur-xl rounded-xl border border-white/[0.06] flex flex-col sm:flex-row items-center divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06] w-full sm:w-auto">
                   {[
                     { value: "Spain & Dubai", label: "Two Markets, One Advisor" },
-                    { value: "EUR · AED", label: "Prices in Your Currency" },
+                    { value: "EUR · USD", label: "Prices in Your Currency" },
                     { value: "Search to Keys", label: "End-to-End Service" },
                   ].map((stat) => (
                     <div
@@ -283,15 +283,18 @@ function HeroSection() {
 }
 
 function DubaiAdvantage() {
-  const [investment, setInvestment] = useState(1000000);
+  const [investment, setInvestment] = useState(500000);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const { data: fx } = useFxRates();
 
-  const rentalYield = investment * 0.08;
-  const taxSaved = investment * 0.30;
-  const isGoldenVisaUnlocked = investment >= 2000000;
+  // Investment entered in euros. Golden Visa threshold is AED 2M (converted at the live rate).
+  const aedPerEur = fx?.rates.AED ?? 4.25;
+  const goldenVisaEur = 2_000_000 / aedPerEur;
+  const rentalYield = investment * 0.07;
+  const isGoldenVisaUnlocked = investment >= goldenVisaEur;
 
-  const formatCurrency = (val: number) => 
-    `AED ${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(val)}`;
+  const formatCurrency = (val: number) =>
+    `€ ${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(val)}`;
 
   return (
     <section ref={sectionRef} className="py-24 bg-[#0a0a0a] border-y border-white/5" data-testid="dubai-advantage-section">
@@ -323,16 +326,16 @@ function DubaiAdvantage() {
             </div>
             <input 
               type="range" 
-              min="1000000" 
-              max="500000000" 
-              step="1000000" 
+              min="250000" 
+              max="25000000" 
+              step="50000" 
               value={investment}
               onChange={(e) => setInvestment(parseInt(e.target.value))}
               className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#D4AF37]"
             />
             <div className="flex justify-between mt-4 text-[10px] text-white/30 uppercase tracking-widest">
-              <span>AED 1M</span>
-              <span>AED 100M</span>
+              <span>€ 250K</span>
+              <span>€ 25M</span>
             </div>
           </motion.div>
         </motion.div>
@@ -349,13 +352,13 @@ function DubaiAdvantage() {
             className="group relative p-8 bg-white/[0.02] border border-[#D4AF37]/20 rounded-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(212,175,55,0.15)] hover:bg-white/[0.04]"
           >
             <div className="text-2xl md:text-3xl font-serif text-white mb-4 group-hover:text-[#D4AF37] transition-colors duration-500">
-              Yield: {formatCurrency(rentalYield)} / yr
+              ≈ {formatCurrency(rentalYield)} / yr
             </div>
             <h3 className="text-white text-xs font-bold tracking-wider uppercase mb-3 text-[#D4AF37]">
               Exceptional Rental Yields
             </h3>
             <p className="text-[#8E8E93] text-sm leading-relaxed">
-              Indicative 6-8% net rental returns (varies by community).
+              Indicative rental income at 7% gross; returns typically range 6-8% and vary by community.
             </p>
           </motion.div>
 
@@ -364,13 +367,13 @@ function DubaiAdvantage() {
             className="group relative p-8 bg-white/[0.02] border border-[#D4AF37]/20 rounded-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(212,175,55,0.15)] hover:bg-white/[0.04]"
           >
             <div className="text-2xl md:text-3xl font-serif text-white mb-4 group-hover:text-[#D4AF37] transition-colors duration-500">
-              Saved: {formatCurrency(taxSaved)}
+              0% Income Tax
             </div>
             <h3 className="text-white text-xs font-bold tracking-wider uppercase mb-3 text-[#D4AF37]">
               Tax-Free Environment
             </h3>
             <p className="text-[#8E8E93] text-sm leading-relaxed">
-              0% Property & Capital Gains Tax.
+              No personal income tax and no annual property tax in the UAE. A one-off 4% DLD transfer fee applies.
             </p>
           </motion.div>
 
@@ -385,7 +388,7 @@ function DubaiAdvantage() {
               Residency Status
             </h3>
             <p className="text-[#8E8E93] text-sm leading-relaxed">
-              10-Year Residency for your family.
+              10-year UAE residency for your family with property from AED 2M (≈ {formatCurrency(Math.round(goldenVisaEur / 1000) * 1000)}).
             </p>
           </motion.div>
         </motion.div>
@@ -395,7 +398,7 @@ function DubaiAdvantage() {
 }
 
 function FeaturedSection() {
-  const [currency, setCurrency] = useState<Currency | "ORIGINAL">("ORIGINAL");
+  const [currency, setCurrency] = useState<Currency>(DEFAULT_CURRENCY);
   const { data: fx } = useFxRates();
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [showModal, setShowModal] = useState(false);
@@ -410,7 +413,7 @@ function FeaturedSection() {
   const maxIndex = Math.max(0, featuredProperties.length - 3);
 
   const getPrice = (property: Property) =>
-    displayPrice(property.price, property.currency, currency, fx);
+    priceLines(property.price, property.currency, currency, fx);
 
   return (
     <section id="featured" className="py-24 md:py-32 bg-[#0a0a0a]" data-testid="featured-section">
@@ -438,7 +441,7 @@ function FeaturedSection() {
           </div>
           <motion.div variants={helalehReveal} className="flex flex-col items-end gap-4">
             <div className={`flex bg-white/5 p-1 rounded-lg border border-white/10 backdrop-blur-sm ${featuredProperties.length === 0 ? "hidden" : ""}`}>
-              {(["ORIGINAL", ...DISPLAY_CURRENCIES] as const).map((curr) => (
+              {DISPLAY_CURRENCIES.map((curr) => (
                 <button
                   key={curr}
                   onClick={() => setCurrency(curr)}
@@ -448,7 +451,7 @@ function FeaturedSection() {
                       : "text-white/40 hover:text-white"
                   }`}
                 >
-                  {curr === "ORIGINAL" ? "Local" : curr}
+                  {curr}
                 </button>
               ))}
             </div>
@@ -528,9 +531,14 @@ function FeaturedSection() {
 
                   <div className="px-1 pb-2 md:pb-0">
                     <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                      <p className="text-white font-serif text-xl leading-tight" data-testid={`text-price-${property.id}`}>
-                        {getPrice(property)}
-                      </p>
+                      <div>
+                        <p className="text-white font-serif text-xl leading-tight" data-testid={`text-price-${property.id}`}>
+                          {getPrice(property).main}
+                        </p>
+                        {getPrice(property).sub && (
+                          <p className="text-white/35 text-xs mt-1" data-testid={`text-price-local-${property.id}`}>{getPrice(property).sub}</p>
+                        )}
+                      </div>
                       <span className="text-white/40 text-xs tracking-[0.1em] uppercase whitespace-nowrap">{property.type}</span>
                     </div>
 
@@ -561,7 +569,7 @@ function FeaturedSection() {
                           <div className="w-px h-6 bg-white/10" />
                           <div className="flex flex-col">
                             <span className="text-[9px] text-[#D4AF37] uppercase tracking-tighter font-bold">Price</span>
-                            <span className="text-sm text-white font-medium">{displayPrice(property.price, property.currency, "ORIGINAL", fx)}</span>
+                            <span className="text-sm text-white font-medium">{priceLines(property.price, property.currency, "EUR", fx).main}</span>
                           </div>
                         </div>
                       </div>
@@ -1014,6 +1022,11 @@ function CTASection() {
           viewport={viewportConfig}
           className="text-center max-w-4xl mx-auto"
         >
+          <motion.div variants={helalehReveal} className="flex justify-center mb-10" data-testid="cta-portrait">
+            <div className="relative w-36 md:w-44 aspect-[3/4] rounded-2xl overflow-hidden border border-[#D4AF37]/40 shadow-[0_20px_50px_-20px_rgba(212,175,55,0.45)]">
+              <img src="/helaleh-contact.jpg" alt="Helaleh" className="w-full h-full object-cover object-top" loading="lazy" />
+            </div>
+          </motion.div>
           <motion.p variants={helalehReveal} className="text-[#D4AF37] text-[10px] md:text-xs tracking-[0.5em] uppercase mb-6 font-medium">
             Exclusive Access Only
           </motion.p>
@@ -1025,7 +1038,16 @@ function CTASection() {
             Beyond the public listings lie some of the finest homes in Spain and Dubai. Tell Helaleh what you are looking for and receive a private, off-market shortlist.
           </motion.p>
           
-          <motion.div variants={helalehReveal} className="flex items-center justify-center mb-16">
+          <motion.div variants={helalehReveal} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+            <a
+              href="https://wa.me/971502038457"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 px-8 py-5 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 text-white text-[10px] tracking-[0.2em] uppercase font-bold hover:bg-[#25D366]/20 transition-colors"
+              data-testid="button-cta-whatsapp"
+            >
+              <span className="w-2 h-2 rounded-full bg-[#25D366]" /> WhatsApp Helaleh
+            </a>
             <button
               onClick={() => setShowVaultModal(true)}
               className="group relative px-10 py-5 bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA771C] text-[#1A1A1A] rounded-full text-[10px] tracking-[0.2em] uppercase font-bold cursor-pointer transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(212,175,55,0.3)]"
@@ -1132,10 +1154,10 @@ function CTASection() {
                 {/* Styled Budget Dropdown */}
                 <select className="w-full bg-white/[0.03] border border-white/10 rounded-xl px-5 py-4 text-white text-sm focus:border-[#D4AF37]/50 outline-none transition-all appearance-none cursor-pointer" required>
                   <option value="" className="bg-[#0a0a0a]">Select Investment Budget</option>
-                  <option value="under-1.5m-eur" className="bg-[#0a0a0a]">Up to €1.5M (≈ AED 6M)</option>
-                  <option value="1.5-3m-eur" className="bg-[#0a0a0a]">€1.5M – 3M (≈ AED 6M – 12M)</option>
-                  <option value="3-10m-eur" className="bg-[#0a0a0a]">€3M – 10M (≈ AED 12M – 40M)</option>
-                  <option value="10m-plus-eur" className="bg-[#0a0a0a]">€10M+ (≈ AED 40M+)</option>
+                  <option value="under-1.5m-eur" className="bg-[#0a0a0a]">Up to €1.5M (≈ $1.7M)</option>
+                  <option value="1.5-3m-eur" className="bg-[#0a0a0a]">€1.5M – 3M (≈ $1.7M – 3.5M)</option>
+                  <option value="3-10m-eur" className="bg-[#0a0a0a]">€3M – 10M (≈ $3.5M – 12M)</option>
+                  <option value="10m-plus-eur" className="bg-[#0a0a0a]">€10M+ (≈ $12M+)</option>
                 </select>
 
                 <button type="submit" className="w-full py-5 bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA771C] text-[#1A1A1A] rounded-xl text-[10px] tracking-[0.2em] uppercase font-bold mt-4 hover:opacity-90 transition-opacity">

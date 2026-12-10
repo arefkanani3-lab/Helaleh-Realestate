@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "How does purchasing property help me get a UAE Golden Visa?",
-    a: "Property in Dubai worth AED 2 million or more — ready, off-plan or mortgaged — can qualify you for the renewable 10-year UAE Golden Visa. We align your purchase with the requirements and coordinate the application with trusted specialists."
+    a: "Property in Dubai worth AED 2 million (about €470,000) or more — ready, off-plan or mortgaged — can qualify you for the renewable 10-year UAE Golden Visa. We align your purchase with the requirements and coordinate the application with trusted specialists."
   },
   {
     q: "Are there any property taxes in Dubai?",

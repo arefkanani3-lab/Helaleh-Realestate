@@ -318,17 +318,17 @@ export default function AdvancedSearchBar({ onSearch }: AdvancedSearchBarProps =
             />
             <div className="hidden lg:block w-px self-stretch bg-white/[0.08] flex-shrink-0 mb-1" />
             <PriceInput
-              label={`Min Price (${filters.market === "Dubai" ? "AED" : "EUR"})`}
+              label="Min Price (EUR)"
               value={filters.minPrice}
               onChange={(v) => set("minPrice", v)}
-              placeholder={filters.market === "Dubai" ? "e.g. 5 000 000" : "e.g. 1 000 000"}
+              placeholder="e.g. 1 000 000"
               testId="input-min-price"
             />
             <PriceInput
-              label={`Max Price (${filters.market === "Dubai" ? "AED" : "EUR"})`}
+              label="Max Price (EUR)"
               value={filters.maxPrice}
               onChange={(v) => set("maxPrice", v)}
-              placeholder={filters.market === "Dubai" ? "e.g. 25 000 000" : "e.g. 5 000 000"}
+              placeholder="e.g. 5 000 000"
               testId="input-max-price"
             />
             <div className="hidden lg:block w-px self-stretch bg-white/[0.08] flex-shrink-0 mb-1" />

@@ -66,9 +66,7 @@ export default function FloatingWidgets() {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-[#0e0e0e]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA771C] flex items-center justify-center">
-                  <MessageSquare size={14} className="text-[#1A1A1A]" />
-                </div>
+                <img src="/helaleh-avatar.jpg" alt="Helaleh" className="w-8 h-8 rounded-full object-cover ring-1 ring-[#D4AF37]/60" />
                 <div>
                   <p className="text-white text-sm font-medium leading-none">Helaleh Assistant</p>
                   <p className="text-[#D4AF37] text-[10px] tracking-wide mt-0.5">Private Office</p>
@@ -130,10 +128,14 @@ export default function FloatingWidgets() {
       <motion.button
         whileTap={{ scale: 0.95 }}
         onClick={() => setChatOpen(!chatOpen)}
-        className="w-14 h-14 rounded-full bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA771C] flex items-center justify-center shadow-lg shadow-[#D4AF37]/20"
+        className="relative w-14 h-14 rounded-full p-[2px] bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA771C] shadow-lg shadow-[#D4AF37]/20"
         data-testid="button-chat"
+        aria-label="Chat with Helaleh"
       >
-        <MessageSquare size={22} className="text-[#1A1A1A]" />
+        <img src="/helaleh-avatar.jpg" alt="" className="w-full h-full rounded-full object-cover" />
+        <span className="absolute -top-0.5 -left-0.5 w-5 h-5 rounded-full bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA771C] flex items-center justify-center ring-2 ring-[#0a0a0a]">
+          <MessageSquare size={10} className="text-[#1A1A1A]" />
+        </span>
       </motion.button>
 
       <motion.a

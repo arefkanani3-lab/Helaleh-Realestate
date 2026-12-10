@@ -10,7 +10,9 @@ import { useQuery } from "@tanstack/react-query";
  */
 
 export type Currency = "EUR" | "AED" | "USD";
-export const DISPLAY_CURRENCIES: Currency[] = ["EUR", "AED", "USD"];
+export const DISPLAY_CURRENCIES: Currency[] = ["EUR", "USD", "AED"];
+/** Site-wide default display currency. */
+export const DEFAULT_CURRENCY: Currency = "EUR";
 export const AED_PER_USD = 3.6725;
 
 export interface FxRates {
@@ -105,4 +107,25 @@ export function formatArea(sqft: number, market: Market): string {
 /** Dubai Golden Visa: property worth AED 2M or more, Dubai only. */
 export function qualifiesForGoldenVisa(p: { price: number; currency?: string | null; country?: string | null }): boolean {
   return propertyMarket(p) === "Dubai" && normalizeCurrency(p.currency) === "AED" && p.price >= 2_000_000;
+}
+
+/**
+ * Main price in the chosen display currency, plus the original price when it differs
+ * (e.g. main "≈ € 2M", sub "AED 8.5M"). Dubai listings always keep their AED price visible.
+ */
+export function priceLines(
+  amount: number,
+  from: string,
+  to: Currency,
+  fx?: FxRates | null,
+  short = true,
+): { main: string; sub: string | null } {
+  const f = normalizeCurrency(from);
+  const fmt = short ? formatMoneyShort : formatMoney;
+  if (f === to) return { main: fmt(amount, f), sub: null };
+  const raw = convert(amount, f, to, fx);
+  if (raw == null) return { main: fmt(amount, f), sub: null };
+  // Converted prices are approximate: round to a clean figure.
+  const v = raw >= 1_000_000 ? Math.round(raw / 10_000) * 10_000 : Math.round(raw / 1_000) * 1_000;
+  return { main: `≈ ${fmt(v, to)}`, sub: fmt(amount, f) };
 }

@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { formatMoney, formatArea, propertyMarket } from "@/lib/currency";
 import ApproxPrices from "@/components/ApproxPrices";
+import { useFxRates, priceLines } from "@/lib/currency";
+
+function EuroPrice({ price, currency }: { price: number; currency?: string | null }) {
+  const { data: fx } = useFxRates();
+  return <>{priceLines(price, currency || "AED", "EUR", fx, false).main}</>;
+}
 import { useRoute, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
@@ -496,7 +502,7 @@ export default function PropertyDetail() {
               </div>
               <div className="h-1 w-1 rounded-full bg-white/30" />
               <div className="text-sm md:text-base font-medium" data-testid="text-property-price">
-                {formatPrice(property.price, property.currency)}
+                <EuroPrice price={property.price} currency={property.currency} />
               </div>
               <ApproxPrices price={property.price} currency={property.currency} />
             </div>

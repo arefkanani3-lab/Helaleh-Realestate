@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
-import { useFxRates, convert, propertyMarket, qualifiesForGoldenVisa, formatMoneyShort, formatArea, type FxRates } from "@/lib/currency";
+import { useFxRates, convert, propertyMarket, qualifiesForGoldenVisa, priceLines, formatArea, type FxRates } from "@/lib/currency";
 import PrivateListingsCTA from "@/components/PrivateListingsCTA";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
@@ -46,8 +46,8 @@ function isNearCompletion(property: Property): boolean {
 }
 
 function applyFilters(properties: Property[], filters: FilterState, fx?: FxRates | null): Property[] {
-  // Prices are entered in AED when the Dubai market is selected, otherwise in EUR.
-  const filterCurrency = filters.market === "Dubai" ? "AED" : "EUR";
+  // Price filters are entered in euros.
+  const filterCurrency = "EUR";
   const priceIn = (p: Property) => {
     const v = convert(p.price, p.currency, filterCurrency, fx);
     return v == null ? null : v;
@@ -99,6 +99,7 @@ function applyFilters(properties: Property[], filters: FilterState, fx?: FxRates
 // ─── Property card (identical design to Home.tsx Featured Exclusives) ──────────
 
 function PropertyCard({ property, index }: { property: Property; index: number }) {
+  const { data: fx } = useFxRates();
   return (
     <Link href={`/properties/${property.slug}`}>
       <motion.div
@@ -155,9 +156,14 @@ function PropertyCard({ property, index }: { property: Property; index: number }
         {/* Info block */}
         <div className="px-1 pb-2">
           <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-            <p className="text-white font-serif text-xl leading-tight" data-testid={`text-price-${property.id}`}>
-              {formatMoneyShort(property.price, property.currency)}
-            </p>
+            <div>
+              <p className="text-white font-serif text-xl leading-tight" data-testid={`text-price-${property.id}`}>
+                {priceLines(property.price, property.currency, "EUR", fx).main}
+              </p>
+              {priceLines(property.price, property.currency, "EUR", fx).sub && (
+                <p className="text-white/35 text-xs mt-1">{priceLines(property.price, property.currency, "EUR", fx).sub}</p>
+              )}
+            </div>
             <span className="text-white/40 text-xs tracking-[0.1em] uppercase whitespace-nowrap">
               {property.type}
             </span>

@@ -120,7 +120,7 @@ export default function RelocationConcierge() {
             <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-4 font-bold">Moving to Dubai</p>
             <h3 className="font-serif text-3xl text-white mb-6">From Europe to the Gulf</h3>
             <p className="text-white/60 leading-relaxed mb-6">
-              Property worth AED 2 million or more — ready, off-plan or mortgaged — can qualify you for the renewable
+              Property worth AED 2 million (about €470,000) or more — ready, off-plan or mortgaged — can qualify you for the renewable
               10-year UAE Golden Visa. We align your purchase with the requirements and coordinate the steps below.
             </p>
             <ul className="space-y-3 text-white/70 text-sm">

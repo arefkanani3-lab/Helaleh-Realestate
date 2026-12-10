@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Link, useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
-import { useFxRates, displayPrice, DISPLAY_CURRENCIES, propertyMarket, formatArea } from "@/lib/currency";
+import { useFxRates, priceLines, DISPLAY_CURRENCIES, DEFAULT_CURRENCY, propertyMarket, formatArea } from "@/lib/currency";
 import PrivateListingsCTA from "@/components/PrivateListingsCTA";
 
 const typeToLabel = {
@@ -34,7 +34,7 @@ export default function BuyCollection() {
 
   const [activeCategory, setActiveCategory] = useState(urlType || "All");
   const [activeMarket, setActiveMarket] = useState(urlMarket);
-  const [currency, setCurrency] = useState("ORIGINAL");
+  const [currency, setCurrency] = useState(DEFAULT_CURRENCY);
   useEffect(() => { setActiveCategory(urlType || "All"); }, [urlType]);
   useEffect(() => { setActiveMarket(urlMarket); }, [urlMarket]);
 
@@ -81,10 +81,10 @@ export default function BuyCollection() {
             ))}
           </div>
           <div className={`flex bg-white/5 p-1 rounded-lg border border-white/10 ${properties.length === 0 ? "hidden" : ""}`}>
-            {["ORIGINAL", ...DISPLAY_CURRENCIES].map((c) => (
+            {DISPLAY_CURRENCIES.map((c) => (
               <button key={c} onClick={() => setCurrency(c)} data-testid={`currency-${c.toLowerCase()}`}
                 className={`px-3 py-1.5 rounded-md text-[10px] tracking-widest uppercase transition-all ${currency === c ? "bg-white/15 text-white" : "text-white/40 hover:text-white"}`}>
-                {c === "ORIGINAL" ? "Local" : c}
+                {c}
               </button>
             ))}
           </div>
@@ -153,7 +153,10 @@ export default function BuyCollection() {
 
                 <div className="flex flex-col gap-3">
                   <div className="text-white font-light text-sm">
-                    <span className="text-[#d4af37]">{displayPrice(property.price, property.currency, currency, fx, false)}</span>
+                    <span className="text-[#d4af37]">{priceLines(property.price, property.currency, currency, fx, false).main}</span>
+                    {priceLines(property.price, property.currency, currency, fx, false).sub && (
+                      <span className="block text-white/35 text-xs mt-1">{priceLines(property.price, property.currency, currency, fx, false).sub}</span>
+                    )}
                   </div>
                   <div className="text-gray-500 font-light text-sm">
                     {property.bedrooms} Beds • {property.bathrooms} Baths • {formatArea(property.sqft, propertyMarket(property))}

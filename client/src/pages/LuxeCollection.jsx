@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Link, useLocation, useSearch } from "wouter";
 import { Search, Loader2, X } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { useFxRates, displayPrice, propertyMarket, formatArea } from "@/lib/currency";
+import { useFxRates, priceLines, propertyMarket, formatArea } from "@/lib/currency";
 import PrivateListingsCTA from "@/components/PrivateListingsCTA";
 
 const fadeUp = {
@@ -166,7 +166,10 @@ export default function LuxeCollection() {
 
                   <div className="flex flex-col gap-3">
                     <div className="text-white font-light text-sm">
-                      <span className="text-[#d4af37]">{displayPrice(property.price, property.currency, "ORIGINAL", fx, false)}</span>
+                      <span className="text-[#d4af37]">{priceLines(property.price, property.currency, "EUR", fx, false).main}</span>
+                      {priceLines(property.price, property.currency, "EUR", fx, false).sub && (
+                        <span className="block text-white/35 text-xs mt-1">{priceLines(property.price, property.currency, "EUR", fx, false).sub}</span>
+                      )}
                     </div>
                     <div className="text-gray-500 font-light text-sm">
                       {property.bedrooms} Beds • {property.bathrooms} Baths • {formatArea(property.sqft || 0, propertyMarket(property))}
