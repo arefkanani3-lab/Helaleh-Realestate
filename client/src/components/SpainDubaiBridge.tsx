@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, ArrowLeftRight, Check } from "lucide-react";
+import { FlagSpain, FlagUAE } from "@/components/Flags";
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -11,6 +12,7 @@ const reveal = {
 
 const paths = [
   {
+    flag: "es",
     eyebrow: "From the Gulf to Spain",
     title: "Buying in Spain",
     intro:
@@ -24,6 +26,7 @@ const paths = [
     areas: ["Marbella Golden Mile", "Nueva Andalucía", "Benahavís", "Estepona", "Sotogrande", "Madrid", "Barcelona"],
   },
   {
+    flag: "ae",
     eyebrow: "From Europe to Dubai",
     title: "Investing in Dubai",
     intro:
@@ -45,7 +48,13 @@ export default function SpainDubaiBridge() {
         <motion.div {...reveal} className="text-center mb-16 max-w-3xl mx-auto">
           <p className="text-[#D4AF37] text-xs tracking-[0.3em] uppercase mb-4 font-medium">Two Markets · One Advisor</p>
           <h2 className="font-serif text-3xl md:text-5xl text-white leading-tight">
-            Between Spain <span className="inline-block align-middle mx-2 text-[#D4AF37]"><ArrowLeftRight size={30} /></span> and Dubai
+            <span className="inline-flex items-center gap-3 whitespace-nowrap">
+              <FlagSpain className="w-8 h-[22px] md:w-10 md:h-7 rounded-[3px] ring-1 ring-white/15 shadow-md" /> Spain
+            </span>
+            <span className="inline-block align-middle mx-3 text-[#D4AF37]"><ArrowLeftRight size={30} /></span>
+            <span className="inline-flex items-center gap-3 whitespace-nowrap">
+              Dubai <FlagUAE className="w-8 h-[22px] md:w-10 md:h-7 rounded-[3px] ring-1 ring-white/15 shadow-md" />
+            </span>
           </h2>
           <p className="text-gray-400 mt-5 text-sm md:text-base leading-relaxed">
             Based in Spain and active in Dubai, Helaleh works with buyers in both markets — and with the families
@@ -62,7 +71,14 @@ export default function SpainDubaiBridge() {
               className="p-8 md:p-10 bg-[#111111] border border-[#d4af37]/25 rounded-xl flex flex-col"
               data-testid={`bridge-card-${i}`}
             >
-              <p className="text-[#D4AF37] text-[11px] tracking-[0.25em] uppercase font-bold mb-3">{p.eyebrow}</p>
+              <div className="flex items-start justify-between gap-4 mb-3">
+                <p className="text-[#D4AF37] text-[11px] tracking-[0.25em] uppercase font-bold pt-1">{p.eyebrow}</p>
+                {p.flag === "es" ? (
+                  <FlagSpain className="w-14 h-[38px] md:w-16 md:h-11 rounded-md ring-1 ring-white/15 shadow-lg shrink-0" />
+                ) : (
+                  <FlagUAE className="w-14 h-[38px] md:w-16 md:h-11 rounded-md ring-1 ring-white/15 shadow-lg shrink-0" />
+                )}
+              </div>
               <h3 className="font-serif text-2xl md:text-3xl text-white mb-4">{p.title}</h3>
               <p className="text-white/55 text-sm leading-relaxed mb-8">{p.intro}</p>
               <ul className="space-y-4 mb-8">
